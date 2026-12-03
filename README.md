@@ -10,6 +10,7 @@ Aplicación web para controlar una cartera de préstamos: clientes, intereses, c
 - Cuotas en verde cuando se pagan, estado "Abonó" en pagos parciales y "Finalizado" al saldar la deuda.
 - Capital: aportes, retiros, dinero disponible para prestar, capital en la calle y ganancias.
 - Aviso un día antes del cobro (notificación del navegador) y botón de WhatsApp para avisar al cliente, con mensaje opcional por préstamo.
+- Avisos gratis en todos tus dispositivos (Ajustes > «Avisos en todos tus dispositivos»): con la app gratuita ntfy llegan al celular, tablet y computador aunque la app esté cerrada. Se crea un código privado, se programan los avisos de los próximos 3 días en ntfy.sh y se renuevan cada vez que se abre la app o cambian los datos. Por defecto no incluyen nombres ni valores; hora configurable, aviso de prueba y cambio de código.
 - Al crear un préstamo aparece su aprobación: valor aprobado, número de cuotas y todas las fechas de pago, como imagen para compartir (también desde «Ver aprobación» en el préstamo).
 - Pago en un toque: la próxima cuota aparece ya lista con su valor y el botón «Pagar»; también «Pagar todo el saldo». El pago manual o abono queda en «Otro valor o abono».
 - «Pagar solo intereses»: si el cliente no puede pagar la cuota completa, abona solo el interés de la cuota (valor editable). No baja capital ni saldo, cuenta como ganancia, aplaza un período esa cuota y las siguientes (no queda en mora) y genera su recibo. Se deshace eliminando ese pago.
@@ -47,7 +48,7 @@ manifest.webmanifest    Datos para instalarla como app
 sw.js                   Funcionamiento sin conexión y actualizaciones con aviso
 favicon.ico             Icono de la pestaña
 estado.json             Interruptor remoto (activa: true / false)
-icon-*.png              Icono «Cristal negro» (32 a 2048 px, PNG transparente), maskable, monocromo y apple-touch
+icon-*.png              Icono «Esmeralda neón» (32 a 2048 px, PNG transparente), maskable, monocromo y apple-touch
 screenshot-*.png        Capturas para el diálogo de instalación
 ```
 
@@ -87,6 +88,8 @@ screenshot-*.png        Capturas para el diálogo de instalación
 
 - 3.23: las tarjetas del Panel (indicadores y bloques de cobros) usan el mismo volumen y luminosidad que los botones: relieve 3D, borde con destello de color (`--edge`) y brillo suave en los indicadores, con modo oscuro, `data-bi` y `prefers-reduced-motion`. El Panel se envuelve en `.pn`; solo cambia el CSS (bloque «v3.23») y esa envoltura. No cambia el esquema de datos (`VER` 4). `sw.js` pasa a `cartera-v28`.
 
+- 3.24: nuevo icono «Esmeralda neón» (tarjeta, ondas, flecha y barras en verde sobre cristal negro) en la app, el menú, los recibos, el escritorio, Android (adaptable y monocromo limpio), iPhone y `favicon.ico`; el dibujo queda completo y dentro de la zona segura. **Avisos gratis en todos los dispositivos** con ntfy.sh: `ntfCard()`, `ntfPlan()`, `ntfSync()`, `ntfSend()`, `ntfDel()` en `index.html`; ajuste opcional `cfg.ntf` (`on`, `topic`, `hour`, `names`, `sch`). Cada aviso usa un `sequence_id` por día (`cAAAAMMDD`) y se cancela o reemplaza si los pagos cambian. `sw.js` suma `notificationclick` y pasa a `cartera-v29`; `?v=14`. No cambia el esquema de datos (`VER` 4).
+
 ## Interruptor remoto (estado.json)
 
 `estado.json` va en la raíz junto a `index.html`. Para bloquear la app: `{"activa": false, "mensaje": "Texto que verá el usuario"}`. Para reactivarla: `{"activa": true}`. Se consulta al abrir, al volver a la app y cada 5 minutos. Si el archivo no existe o no se puede leer, la app sigue funcionando. Aun bloqueada, el usuario puede exportar su respaldo. `sw.js` nunca guarda este archivo en caché.
@@ -94,7 +97,7 @@ screenshot-*.png        Capturas para el diálogo de instalación
 ## Notas
 
 - La contraseña protege el acceso en el dispositivo; no cifra los datos ni los respaldos.
-- Los avisos de cobro se muestran mientras la app está abierta o instalada; no hay servidor que envíe mensajes con la app cerrada.
+- Los avisos locales del navegador se muestran mientras la app está abierta o instalada. Para recibirlos con la app cerrada y en todos los dispositivos se usa ntfy (ver arriba); ntfy.sh limita el envío programado a 3 días, por eso conviene abrir la app al menos cada 3 días. Los avisos pasan por el servidor público ntfy.sh: el código es secreto y, por defecto, el texto no incluye nombres ni valores. Se puede usar un servidor ntfy propio cambiando `NTF_HOST`.
 - Verifica que la tasa de interés no supere el límite legal (usura) vigente en tu país.
 
 ## Instalar como app (computador, Android, iPhone)
@@ -107,4 +110,4 @@ La instalación solo funciona abriendo la dirección https publicada en GitHub P
 - En Ajustes > "Diagnóstico de instalación" ves qué falta si no deja instalar.
 - Si ya la tenías instalada con otro icono, desinstálala y vuelve a instalarla.
 
-Icono maestro: `icon-2048.png` (PNG transparente). Para cambiar el logo, reemplaza los `icon-*.png`, el icono incrustado en `index.html` (constante `IC`) y sube el número `v` (ahora `?v=13`) en `manifest.webmanifest` e `index.html`, y el valor de `V` en `sw.js`.
+Icono maestro: `icon-2048.png` (PNG transparente). Para cambiar el logo, reemplaza los `icon-*.png`, el icono incrustado en `index.html` (constante `IC`) y sube el número `v` (ahora `?v=14`) en `manifest.webmanifest` e `index.html`, y el valor de `V` en `sw.js`.
