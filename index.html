@@ -203,12 +203,33 @@ nav#nav button.on::before,.lch::before,.sbp::before,.ib .x::before,.ub .x::befor
 .pn .card.stat b{text-shadow:0 1px 0 rgba(255,255,255,.6)}:root[data-mode=dark] .pn .card.stat b{text-shadow:0 1px 0 rgba(0,0,0,.6)}
 :root[data-bi=off] .pn .card::before,:root[data-bi=off] .pn .card.stat::after{display:none}
 @media(prefers-reduced-motion:reduce){.pn .card::before{animation:none}.pn .card.stat::after{display:none}.pn .card.stat{transition:none}}
+/* v3.26 · un poco más de volumen en botones y tarjetas (Panel y Capital): borde inferior marcado, brillo superior, sombra suave y campos hundidos */
+.btn:not(.ghost),.ofb,.chb.on{background-image:linear-gradient(180deg,rgba(255,255,255,.36) 0,rgba(255,255,255,.07) 44%,rgba(0,0,0,.22) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.22),0 4px 0 rgba(0,0,0,.34),0 11px 18px rgba(0,0,0,.2)}
+.btn:not(.ghost):active,.ofb:active{transform:translateY(3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 3px 6px rgba(0,0,0,.36),0 1px 0 rgba(0,0,0,.3)}
+.btn.ghost,.pgb,.chb:not(.on){background-image:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 62%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(0,0,0,.05),0 3px 0 color-mix(in srgb,var(--line) 70%,#6b7c8c),0 9px 14px rgba(16,24,40,.1)}
+:root[data-mode=dark] .btn.ghost,:root[data-mode=dark] .pgb,:root[data-mode=dark] .chb:not(.on){background-image:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 62%);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -2px 0 rgba(0,0,0,.3),0 3px 0 rgba(0,0,0,.75),0 9px 14px rgba(0,0,0,.4)}
+.btn.ghost:active,.pgb:active,.chb:not(.on):active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.22),0 1px 0 var(--line)}
+.call,.wa{box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.22),0 4px 0 rgba(0,0,0,.32),0 10px 14px rgba(0,0,0,.2)}
+.call:active,.wa:active{transform:translateY(3px);box-shadow:inset 0 3px 6px rgba(0,0,0,.36),0 1px 0 rgba(0,0,0,.3)}
+nav#nav button{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 0 color-mix(in srgb,var(--line) 70%,#6b7c8c),0 9px 13px rgba(16,24,40,.09)}
+nav#nav button:active{transform:translateY(3px);box-shadow:inset 0 2px 6px rgba(0,0,0,.24),0 0 0 var(--line)}
+nav#nav button.on{box-shadow:inset 0 3px 6px rgba(0,0,0,.22),inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent),0 1px 0 rgba(255,255,255,.7)}
+:root[data-mode=dark] nav#nav button{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 rgba(0,0,0,.78),0 9px 13px rgba(0,0,0,.4)}
+:root[data-mode=dark] nav#nav button.on{box-shadow:inset 0 3px 7px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--acc) 50%,transparent),0 1px 0 rgba(255,255,255,.08)}
+.pn .grid{gap:16px}
+.pn .card{margin-bottom:18px;background-image:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0) 52%),linear-gradient(0deg,color-mix(in srgb,var(--acc) 6%,transparent),transparent 42%);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.05),0 4px 0 color-mix(in srgb,var(--line) 70%,#6b7c8c),0 14px 22px rgba(16,24,40,.12)}
+:root[data-mode=dark] .pn .card{background-image:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 52%),linear-gradient(0deg,color-mix(in srgb,var(--acc) 10%,transparent),transparent 42%);box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 -3px 0 rgba(0,0,0,.4),0 4px 0 rgba(0,0,0,.8),0 14px 22px rgba(0,0,0,.5)}
+.pn .card.stat{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+.pn .card.stat:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.pn input,.pn select,.pn textarea{box-shadow:inset 0 2px 4px rgba(16,24,40,.09),inset 0 0 0 1px rgba(16,24,40,.03)}
+:root[data-mode=dark] .pn input,:root[data-mode=dark] .pn select,:root[data-mode=dark] .pn textarea{box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
+@media(prefers-reduced-motion:reduce){.pn .card.stat:hover{transform:none}}
 </style>
-<link rel="manifest" href="manifest.webmanifest?v=14">
-<link rel="icon" id="fav" type="image/png" sizes="48x48" href="icon-48.png?v=14">
-<link rel="icon" type="image/x-icon" href="favicon.ico?v=14">
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=14">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=14">
+<link rel="manifest" href="manifest.webmanifest?v=15">
+<link rel="icon" id="fav" type="image/png" sizes="48x48" href="icon-48.png?v=15">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=15">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=15">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=15">
 </head>
 <body>
 <aside id="side"><div class="sbb"><img class="lg2" alt="Logo Préstamos y Cobros" width="42" height="42"><b>Préstamos y Cobros</b></div>
@@ -223,13 +244,14 @@ nav#nav button.on::before,.lch::before,.sbp::before,.ib .x::before,.ub .x::befor
 <dialog id="dlg"></dialog>
 <dialog id="rc"></dialog>
 <input type="file" id="fi" accept=".json,application/json" hidden>
+<script src="firebase-config.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const DAYS={d:1,s:7,q:15,m:30},FN={d:'Diaria',s:'Semanal',q:'Quincenal',m:'Mensual'};
-const APPV='3.24',VER=4,MIG={3:r=>{let n=0;r.loans.forEach(l=>{if(!l.code)l.code='P-'+String(++n).padStart(3,'0')})}};/* migraciones futuras: MIG[n]=s=>{...} convierte datos de la versión n a n+1 sin perder nada */
+const APPV='3.26',VER=4,MIG={3:r=>{let n=0;r.loans.forEach(l=>{if(!l.code)l.code='P-'+String(++n).padStart(3,'0')})}};/* migraciones futuras: MIG[n]=s=>{...} convierte datos de la versión n a n+1 sin perder nada */
 function migrate(r){r=r||{};r.clients=r.clients||[];r.loans=r.loans||[];r.pays=r.pays||[];r.cap=r.cap||[];r.cfg=Object.assign({theme:'auto',accent:'verde',bg:'liso',bs:'opalo',bi:'sutil',notif:false},r.cfg||{});let v=r.v||1;while(v<VER){(MIG[v]||(()=>{}))(r);v++}r.v=VER;return r}
 let S=migrate();
 const newCode=()=>'P-'+String(Math.max(0,...S.loans.map(l=>+String(l.code||'').replace(/\D/g,'')||0))+1).padStart(3,'0');
@@ -406,6 +428,47 @@ function notify(){if(!S.cfg.notif||!('Notification'in window)||Notification.perm
 function enableNotif(){if(!('Notification'in window)){alert('Tu navegador no admite notificaciones.');return}Notification.requestPermission().then(p=>{S.cfg.notif=p==='granted';save();if(p==='granted'){alert('Listo. Te avisaré un día antes de cada cobro mientras la app esté abierta o instalada.');notify()}else alert('No diste permiso. Puedes activarlo desde los ajustes del navegador.');render()})}
 let _al=0;const startAlerts=()=>{notify();ntfSoon(1);if(_al)return;_al=1;setInterval(notify,18e5);setInterval(()=>ntfSoon(1),216e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden){notify();ntfSoon()}})};
 
+/* ===== v3.25: avisos con Firebase (FCM + Firestore, plan gratis Spark) =====
+   La app guarda en Firestore los avisos de los próximos 30 días; un reloj gratis (GitHub Actions, ver enviar-avisos.mjs)
+   los envía por Firebase Cloud Messaging a este dispositivo aunque la app esté cerrada. Las claves van en firebase-config.js. */
+const FBG='https://www.gstatic.com/firebasejs/10.12.2/';
+let _fb=null;
+const fbOk=()=>!!(window.FB_CONFIG&&FB_CONFIG.apiKey&&FB_CONFIG.projectId&&window.FB_VAPID);
+async function fbLoad(){if(_fb)return _fb;
+  const[a,m,f]=await Promise.all([import(FBG+'firebase-app.js'),import(FBG+'firebase-messaging.js'),import(FBG+'firebase-firestore.js')]);
+  const app=a.getApps().length?a.getApp():a.initializeApp(FB_CONFIG);_fb={a,m,f,app,db:f.getFirestore(app)};return _fb}
+function fbId(){const a=new Uint8Array(24);crypto.getRandomValues(a);return 'd'+Array.from(a,x=>(x%36).toString(36)).join('')}
+function fbPlan(){const c=S.cfg.fb,h=+c.hour||8,now=Date.now(),out=[];
+  for(let k=0;k<=29;k++){const D=addDate(today(),k,'d'),p=D.split('-').map(Number),at=new Date(p[0],p[1]-1,p[2],h,0,0).getTime();
+    if(at<now-6*36e5)continue;const b=ntfBody(D,!!c.names);if(!b)continue;out.push({id:'c'+D.replace(/-/g,''),at,t:b.t,m:b.m})}
+  return out}
+async function fbToken(F){const reg=await navigator.serviceWorker.ready;return F.m.getToken(F.m.getMessaging(F.app),{vapidKey:FB_VAPID,serviceWorkerRegistration:reg})}
+async function fbSync(extra){const c=S.cfg.fb;if(!c||!c.on||!c.id||!fbOk()||navigator.onLine===false||Notification.permission!=='granted')return;
+  try{const F=await fbLoad();c.token=await fbToken(F);const items=fbPlan();if(extra)items.push(extra);
+    await F.f.setDoc(F.f.doc(F.db,'dispositivos',c.id),{token:c.token,items,hour:+c.hour||8,updated:Date.now()},{merge:true});
+    c.err=0;c.last=Date.now();c.n=items.length}catch(e){c.err=String(e&&e.message||e).slice(0,160)}
+  _nq=1;try{save()}finally{_nq=0}}
+async function fbEnable(){
+  if(!fbOk()){alert('Falta pegar tus claves de Firebase en el archivo firebase-config.js (mira GUIA-FIREBASE.md).');return}
+  if(!location.protocol.startsWith('http')||!('serviceWorker'in navigator)||!('Notification'in window)){alert('Abre la app desde su dirección https (GitHub Pages). En iPhone, primero instálala en la pantalla de inicio (iOS 16.4 o superior).');return}
+  const p=await Notification.requestPermission();if(p!=='granted'){alert('No diste permiso. Actívalo en los ajustes del navegador o de la app.');return}
+  try{const F=await fbLoad();if(!(await F.m.isSupported())){alert('Este navegador no admite avisos de Firebase.');return}
+    const o=S.cfg.fb=S.cfg.fb||{};o.on=true;o.id=o.id||fbId();o.token=await fbToken(F);_nq=1;try{save()}finally{_nq=0}
+    await fbSync();ajustes()}catch(e){alert('No se pudo activar: '+(e&&e.message||e))}}
+function fbCard(){const c=S.cfg.fb||{},tm=c.last?new Date(c.last).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'}):'';
+  const head='<div class="card"><h2>Avisos con Firebase <span class="tag">gratis</span></h2><p class="note">Avisos de cobro push de Google Firebase: llegan a este dispositivo aunque la app esté cerrada. Se programan 30 días hacia adelante.</p>';
+  if(!fbOk())return head+'<p class="note">Aún no está configurado. Pega tus claves en <b>firebase-config.js</b> siguiendo <b>GUIA-FIREBASE.md</b> y recarga la app.</p></div>';
+  if(!(c.on&&c.id))return head+'<button class="btn" id="fbA">Activar avisos con Firebase</button></div>';
+  const H=[7,8,9,10,11,12];
+  return head+'<p><b>Activos en este dispositivo.</b> '+(c.err?'<span class="note">Error: '+esc(String(c.err))+'</span>':(tm?'<span class="note">Programados '+(c.n||0)+' avisos el '+tm+'.</span>':''))+'</p><label>Hora del aviso<select id="fbH">'+H.map(h=>'<option value="'+h+'"'+((+c.hour||8)===h?' selected':'')+'>'+h+':00'+(h<12?' a. m.':' p. m.')+'</option>').join('')+'</select></label><label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="fbM"'+(c.names?' checked':'')+' style="width:auto"> Incluir nombres y valores en el aviso</label><div class="bt" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" class="btn ghost" id="fbT">Enviar aviso de prueba</button><button type="button" class="btn ghost" id="fbS">Reprogramar ahora</button><button type="button" class="btn ghost" id="fbK">Copiar token</button><button type="button" class="btn ghost" id="fbX">Desactivar</button></div><p class="note">El aviso de prueba llega en 15 a 20 minutos (el reloj de GitHub revisa cada 15). Para una prueba inmediata copia el token y úsalo en Firebase > Messaging > «Enviar mensaje de prueba». Cada vez que abres la app se renuevan los avisos.</p></div>'}
+function fbBind(){const g=i=>document.getElementById(i),c=()=>(S.cfg.fb=S.cfg.fb||{});
+  if(g('fbA'))g('fbA').onclick=fbEnable;
+  if(g('fbH'))g('fbH').onchange=e=>{c().hour=+e.target.value;save();fbSync().then(ajustes)};
+  if(g('fbM'))g('fbM').onchange=e=>{c().names=e.target.checked;save();fbSync()};
+  if(g('fbS'))g('fbS').onclick=async()=>{await fbSync();ajustes();alert(c().err?'No se pudo programar: '+c().err:'Avisos reprogramados.')};
+  if(g('fbT'))g('fbT').onclick=async()=>{const t=Date.now();await fbSync({id:'t'+t,at:t,t:'Aviso de prueba',m:'¡Funciona! Así te llegarán los avisos de cobro.'});alert(c().err?'No se pudo enviar: '+c().err:'Listo. Llegará en 15 a 20 minutos.')};
+  if(g('fbK'))g('fbK').onclick=async()=>{try{await navigator.clipboard.writeText(c().token||'');alert('Token copiado.')}catch(e){alert(c().token||'Sin token')}};
+  if(g('fbX'))g('fbX').onclick=async()=>{try{const F=await fbLoad();await F.f.setDoc(F.f.doc(F.db,'dispositivos',c().id),{items:[],updated:Date.now()},{merge:true})}catch(e){}c().on=false;save();ajustes()}}
 /* ===== v3.24: avisos gratis en todos los dispositivos (ntfy.sh) =====
    Cada vez que se abre la app (o cambian los datos) se programan en ntfy los avisos de los próximos 3 días.
    ntfy entrega el aviso a todos los dispositivos suscritos aunque la app esté cerrada. Sin cuentas ni servidor propio.
@@ -413,13 +476,13 @@ let _al=0;const startAlerts=()=>{notify();ntfSoon(1);if(_al)return;_al=1;setInte
 const NTF_HOST='https://ntfy.sh';
 let _nq=0,_nt=null;
 function ntfNew(){const a=new Uint8Array(16);crypto.getRandomValues(a);return 'cobros-'+Array.from(a,x=>(x%36).toString(36)).join('')}
-function ntfBody(D){
+function ntfBody(D,nm){
   const nx=addDate(D,1,'d'),due=[],late={};
   S.loans.forEach(l=>sched(l).rows.forEach(r=>{const o=r.tot-r.paid;if(o<=.5)return;
     if(r.date===nx)due.push({l,v:o});else if(r.date<D){(late[l.id]=late[l.id]||{l,v:0}).v+=o}}));
   const lt=Object.values(late);if(!due.length&&!lt.length)return null;
-  const c=S.cfg.ntf||{},m=[];
-  if(c.names){if(due.length)m.push('Mañana vencen: '+due.map(x=>cname(x.l.client)+' '+fmt(x.v)).join(', '));if(lt.length)m.push('Pagos vencidos: '+lt.map(x=>cname(x.l.client)+' '+fmt(x.v)).join(', '))}
+  const m=[];
+  if(nm===undefined?(S.cfg.ntf||{}).names:nm){if(due.length)m.push('Mañana vencen: '+due.map(x=>cname(x.l.client)+' '+fmt(x.v)).join(', '));if(lt.length)m.push('Pagos vencidos: '+lt.map(x=>cname(x.l.client)+' '+fmt(x.v)).join(', '))}
   else{if(due.length)m.push('Mañana vencen '+due.length+(due.length>1?' cuotas.':' cuota.'));if(lt.length)m.push('Hay '+lt.length+(lt.length>1?' préstamos con pagos vencidos.':' préstamo con pagos vencidos.'));m.push('Abre la app para ver el detalle.')}
   return{t:due.length?'Cobros de mañana':'Cobros: pagos vencidos',m:m.join('\n')}}
 function ntfPlan(){const c=S.cfg.ntf,h=+c.hour||8,now=Date.now(),out=[];
@@ -440,7 +503,7 @@ async function ntfSync(){const c=S.cfg.ntf;if(!c||!c.on||!c.topic||navigator.onL
     try{if(sch[p.id])await ntfDel(p.id);await ntfSend(p);next[p.id]={at:p.at,h}}catch(e){bad=1;if(sch[p.id])next[p.id]=sch[p.id]}}
   for(const id in sch){if(next[id]||sch[id].at<=now+60000)continue;if(!(await ntfDel(id))){next[id]=sch[id];bad=1}}
   c.sch=next;c.err=bad?1:0;if(!bad)c.last=now;_nq=1;try{save()}finally{_nq=0}}
-function ntfSoon(now){const c=S.cfg&&S.cfg.ntf;if(_nq||!c||!c.on)return;clearTimeout(_nt);_nt=setTimeout(()=>{ntfSync().catch(()=>{})},now?800:4000)}
+function ntfSoon(now){const n=S.cfg&&S.cfg.ntf,f=S.cfg&&S.cfg.fb;if(_nq||!((n&&n.on)||(f&&f.on)))return;clearTimeout(_nt);_nt=setTimeout(()=>{if(n&&n.on)ntfSync().catch(()=>{});if(f&&f.on)fbSync().catch(()=>{})},now?800:4000)}
 async function ntfOff(){const c=S.cfg.ntf;if(!c)return;for(const id in (c.sch||{})){try{await ntfDel(id)}catch(e){}}c.sch={}}
 function ntfCard(){const c=S.cfg.ntf||{},on=c.on&&c.topic,H=[7,8,9,10,11,12],tm=c.last?new Date(c.last).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'}):'';
   const head='<div class="card"><h2>Avisos en todos tus dispositivos <span class="tag">gratis</span></h2><p class="note">Recibe el aviso de cobro aunque la app esté cerrada, en celular, tablet y computador, con la app gratuita <b>ntfy</b>. No necesita cuenta ni servidor propio.</p>';
@@ -698,7 +761,7 @@ function receipt(pid,fresh){
     bind:()=>{$('#cpr').onclick=()=>receiptPrint(pid);const u=$('#cud');if(u)u.onclick=()=>{if(!confirm('¿Deshacer este pago?'))return;S.pays=S.pays.filter(x=>x.id!==pid);save();LASTPAY=0;$('#rc').close();if($('#dlg').open)openLoan(l.id);render()}}});
 }
 /* Novedades (se muestran una vez por versión) */
-const NEWS=['Nuevo icono «Esmeralda neón» en la app, el escritorio, el menú y los recibos.','Avisos gratis en todos tus dispositivos: en Ajustes > «Avisos en todos tus dispositivos» crea tu código privado, instala la app gratuita ntfy y recibe el aviso de cobro aunque la app esté cerrada.','Las tarjetas del Panel tienen ahora el mismo volumen y luminosidad que los botones: relieve 3D, borde con destello de color y brillo suave, con el estilo e intensidad que elijas en Ajustes > Apariencia.','Nuevo icono de la app: completo (sin recortes), en alto relieve dorado sobre cristal negro, con versiones para escritorio, Android (adaptable y monocromo) e iPhone. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Todos los botones de la app tienen relieve y volumen 3D, y se hunden al tocarlos.','Todos los botones tienen ahora relieve y volumen 3D: menú de navegación, chips de préstamos, selector de color, botón de tema, perfil, cerrar y «Otro valor o abono». Se hunden al tocarlos y respetan el estilo e intensidad que elijas en Ajustes > Apariencia.','Botones con más volumen y destello de color sutil en los bordes. En Ajustes > Apariencia puedes elegir entre 8 estilos (Ópalo, Aurora, Oro champán, Zafiro, Cuarzo rosa, Ámbar, Plata y Sin color) y la intensidad (sutil, media o apagada).','Los botones de llamada y de WhatsApp tienen el mismo relieve; el de llamada abre directamente la app de teléfono del dispositivo.','Nuevo icono dorado «Cristal negro» para la app y el programa. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Varios préstamos por cliente: cada uno es independiente (cuotas, pagos y saldo propios). El formulario te avisa cuando el cliente ya tiene otros y puedes saltar de uno a otro desde el cliente o desde el préstamo.','El recibo por WhatsApp (imagen y texto) muestra el estado de todos los préstamos del cliente y, cuando termina de pagar uno, avisa que quedó finalizado y cuáles siguen vigentes.','Botón de llamada junto a cada cliente, préstamo y aviso: abre la app de llamadas del dispositivo.','Botones con relieve y destello sutil, con 6 gamas de color para elegir en Ajustes.','Perfil con nombre y foto, con encuadre circular; aparece en el menú y en los recibos.','Nuevo diseño tipo dashboard: menú lateral con iconos en el computador y barra inferior en el celular; tema claro con fondo blanco y tema oscuro casi negro. Tus datos no cambian.','Nuevo botón «Pagar solo intereses»: si el cliente no puede pagar la cuota completa, abona solo el interés; la cuota se aplaza un período, no queda en mora y el capital no cambia. Genera su recibo.','Nuevo botón «🎁 Ofrecer crédito»: envía por WhatsApp un mensaje cordial (texto e imagen) a los clientes que finalizaron, están por finalizar o al día, con el valor disponible opcional.','En Reportes: «Estado de clientes» con filtros Al día, Por finalizar, Finalizados y En mora, y recibo por WhatsApp (estado de cuenta o paz y salvo) para enviar cuantas veces quieras.','En el Panel: aviso de clientes por terminar o recién finalizados para ofrecerles un nuevo crédito.','Al crear un préstamo aparece la aprobación con el número de cuotas y todas las fechas de pago, lista para compartir como imagen.','Pago en un toque: la próxima cuota ya aparece lista, solo toca «Pagar».','El recibo de pago ahora es una imagen para compartir, con cuotas pagadas y pendientes.','La app descarga las mejoras cuando hay internet y te avisa para que las aceptes. Tus datos no se tocan.','Cada cuota tiene su botón «Pagar» y se muestra la mora por línea.','Respaldo: exportar e importar (fusionando o reemplazando) y copias internas con restauración.','Huella / Face ID para entrar, con la opción «Mantener la huella siempre activa» y «Reasignar huella».'];
+const NEWS=['Más volumen 3D: botones, menú y tarjetas del Panel y de Capital con relieve más marcado, borde inferior y campos hundidos, con los mismos colores.','Avisos con Firebase (gratis): en Ajustes > «Avisos con Firebase» recibe los avisos de cobro push aunque la app esté cerrada. Sigue GUIA-FIREBASE.md para configurarlo.','Nuevo icono «Esmeralda neón» en la app, el escritorio, el menú y los recibos.','Avisos gratis en todos tus dispositivos: en Ajustes > «Avisos en todos tus dispositivos» crea tu código privado, instala la app gratuita ntfy y recibe el aviso de cobro aunque la app esté cerrada.','Las tarjetas del Panel tienen ahora el mismo volumen y luminosidad que los botones: relieve 3D, borde con destello de color y brillo suave, con el estilo e intensidad que elijas en Ajustes > Apariencia.','Nuevo icono de la app: completo (sin recortes), en alto relieve dorado sobre cristal negro, con versiones para escritorio, Android (adaptable y monocromo) e iPhone. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Todos los botones de la app tienen relieve y volumen 3D, y se hunden al tocarlos.','Todos los botones tienen ahora relieve y volumen 3D: menú de navegación, chips de préstamos, selector de color, botón de tema, perfil, cerrar y «Otro valor o abono». Se hunden al tocarlos y respetan el estilo e intensidad que elijas en Ajustes > Apariencia.','Botones con más volumen y destello de color sutil en los bordes. En Ajustes > Apariencia puedes elegir entre 8 estilos (Ópalo, Aurora, Oro champán, Zafiro, Cuarzo rosa, Ámbar, Plata y Sin color) y la intensidad (sutil, media o apagada).','Los botones de llamada y de WhatsApp tienen el mismo relieve; el de llamada abre directamente la app de teléfono del dispositivo.','Nuevo icono dorado «Cristal negro» para la app y el programa. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Varios préstamos por cliente: cada uno es independiente (cuotas, pagos y saldo propios). El formulario te avisa cuando el cliente ya tiene otros y puedes saltar de uno a otro desde el cliente o desde el préstamo.','El recibo por WhatsApp (imagen y texto) muestra el estado de todos los préstamos del cliente y, cuando termina de pagar uno, avisa que quedó finalizado y cuáles siguen vigentes.','Botón de llamada junto a cada cliente, préstamo y aviso: abre la app de llamadas del dispositivo.','Botones con relieve y destello sutil, con 6 gamas de color para elegir en Ajustes.','Perfil con nombre y foto, con encuadre circular; aparece en el menú y en los recibos.','Nuevo diseño tipo dashboard: menú lateral con iconos en el computador y barra inferior en el celular; tema claro con fondo blanco y tema oscuro casi negro. Tus datos no cambian.','Nuevo botón «Pagar solo intereses»: si el cliente no puede pagar la cuota completa, abona solo el interés; la cuota se aplaza un período, no queda en mora y el capital no cambia. Genera su recibo.','Nuevo botón «🎁 Ofrecer crédito»: envía por WhatsApp un mensaje cordial (texto e imagen) a los clientes que finalizaron, están por finalizar o al día, con el valor disponible opcional.','En Reportes: «Estado de clientes» con filtros Al día, Por finalizar, Finalizados y En mora, y recibo por WhatsApp (estado de cuenta o paz y salvo) para enviar cuantas veces quieras.','En el Panel: aviso de clientes por terminar o recién finalizados para ofrecerles un nuevo crédito.','Al crear un préstamo aparece la aprobación con el número de cuotas y todas las fechas de pago, lista para compartir como imagen.','Pago en un toque: la próxima cuota ya aparece lista, solo toca «Pagar».','El recibo de pago ahora es una imagen para compartir, con cuotas pagadas y pendientes.','La app descarga las mejoras cuando hay internet y te avisa para que las aceptes. Tus datos no se tocan.','Cada cuota tiene su botón «Pagar» y se muestra la mora por línea.','Respaldo: exportar e importar (fusionando o reemplazando) y copias internas con restauración.','Huella / Face ID para entrar, con la opción «Mantener la huella siempre activa» y «Reasignar huella».'];
 function showNews(){const c=S.cfg;if(c.seenV===APPV)return;const first=!c.seenV&&!S.clients.length&&!S.loans.length;c.seenV=APPV;save();if(first)return;
   const r=$('#rc');document.body.classList.remove('rcp');r.onclose=null;r.innerHTML='<h2>✨ Novedades · versión '+APPV+'</h2><ul>'+NEWS.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul><p class="note">Tus clientes, préstamos, pagos y capital siguen intactos.</p><p><button class="btn" id="nx">Entendido</button></p>';if(!r.open)r.showModal();$('#nx').onclick=()=>r.close()}
 /* Actualizaciones: se descargan solas con internet y el cliente las acepta con un toque */
@@ -755,9 +818,9 @@ function capital(){
     ...S.loans.map(l=>({d:l.fecha,o:2,t:'Préstamo a '+esc(cname(l.client)),v:-l.monto})),
     ...S.pays.map(p=>{const l=S.loans.find(x=>x.id===p.loan);return{d:p.date,o:3,t:(p.tipo==='int'?'Intereses de ':'Pago de ')+esc(l?cname(l.client):'cliente'),v:+p.amt}})].sort((a,b)=>a.d.localeCompare(b.d)||a.o-b.o);
   let run=0;ev.forEach(e=>{run+=e.v;e.s=run});
-  $('#v').innerHTML=`<div class="grid">${st(c.ini,'Capital inicial (primer aporte)')}${st(c.ap-c.rt,'Capital aportado (aportes menos retiros)')}${st(c.prest,'Prestado hasta hoy')}${st(c.caja,'Disponible para prestar',c.caja<0?'bad':'')}${st(c.calle,'Capital en la calle')}${st(c.gan,'Ganancia cobrada (intereses)')}${st(c.pend,'Ganancia por cobrar')}${st(c.caja+c.calle,'Total de tu cartera (caja + calle)')}</div>
+  $('#v').innerHTML=`<div class="pn"><div class="grid">${st(c.ini,'Capital inicial (primer aporte)')}${st(c.ap-c.rt,'Capital aportado (aportes menos retiros)')}${st(c.prest,'Prestado hasta hoy')}${st(c.caja,'Disponible para prestar',c.caja<0?'bad':'')}${st(c.calle,'Capital en la calle')}${st(c.gan,'Ganancia cobrada (intereses)')}${st(c.pend,'Ganancia por cobrar')}${st(c.caja+c.calle,'Total de tu cartera (caja + calle)')}</div>
   <div class="card"><h2>Alimentar la cartera con capital</h2><form id="fcap"><label>Movimiento<select name="tipo"><option value="aporte">Aporte (entra capital)</option><option value="retiro">Retiro (sale capital)</option></select></label><label>Valor ($)<input name="amt" type="number" min="1" step="any" required></label><label>Fecha<input name="date" type="date" value="${today()}" required></label><label>Nota (opcional)<input name="nota"></label><div class="full"><button class="btn">Guardar movimiento</button></div></form></div>
-  <div class="card"><h2>Movimiento de caja</h2>${ev.length?`<div class="wrap"><table><tr><th>Fecha</th><th>Concepto</th><th class="n">Valor</th><th class="n">Disponible</th><th></th></tr>${ev.slice().reverse().slice(0,80).map(e=>`<tr><td>${e.d}</td><td>${e.t}</td><td class="n" style="color:${e.v<0?'var(--bad)':'var(--ok)'}">${e.v<0?'-':'+'}${fmt(Math.abs(e.v))}</td><td class="n">${fmt(e.s)}</td><td>${e.id?`<a class="lk" data-dc="${e.id}">Eliminar</a>`:''}</td></tr>`).join('')}</table></div>`:'<p class="empty">Registra tu primer aporte para empezar a controlar tu capital.</p>'}</div>`;
+  <div class="card"><h2>Movimiento de caja</h2>${ev.length?`<div class="wrap"><table><tr><th>Fecha</th><th>Concepto</th><th class="n">Valor</th><th class="n">Disponible</th><th></th></tr>${ev.slice().reverse().slice(0,80).map(e=>`<tr><td>${e.d}</td><td>${e.t}</td><td class="n" style="color:${e.v<0?'var(--bad)':'var(--ok)'}">${e.v<0?'-':'+'}${fmt(Math.abs(e.v))}</td><td class="n">${fmt(e.s)}</td><td>${e.id?`<a class="lk" data-dc="${e.id}">Eliminar</a>`:''}</td></tr>`).join('')}</table></div>`:'<p class="empty">Registra tu primer aporte para empezar a controlar tu capital.</p>'}</div></div>`;
   $('#fcap').onsubmit=ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target));S.cap.push({id:uid(),tipo:f.tipo,amt:+f.amt,date:f.date,nota:f.nota});save();capital()};
   document.querySelectorAll('[data-dc]').forEach(a=>a.onclick=()=>{if(confirm('¿Eliminar este movimiento?')){S.cap=S.cap.filter(x=>x.id!==a.dataset.dc);save();capital()}});
 }
@@ -767,7 +830,7 @@ function ajustes(){
   <div class="card"><h2>Apariencia</h2><form id="fa"><label>Tema<select name="theme">${op([['auto','Automático (el del dispositivo)'],['light','Claro'],['dark','Oscuro']],c.theme)}</select></label><label>Fondo<select name="bg">${op([['liso','Liso'],['degradado','Degradado'],['cuadricula','Cuadrícula']],c.bg)}</select></label><div class="full"><span class="note">Color principal (6 gamas)</span><div class="sw">${Object.entries(AC).map(([k,v])=>`<button type="button" class="swb ${c.accent===k?'on':''}" data-ac="${k}" style="background:${v}" title="${k}" aria-label="${k}"></button>`).join('')}</div></div><div class="full"><span class="note">Estilo de botones: destello de color en los bordes (toca el que más te guste)</span><div class="bsg">${BS.map(([k,n])=>`<button type="button" class="btn${(c.bs||'opalo')===k?' sel':''}" data-bs="${k}" data-bst="${k}">${n}</button>`).join('')}</div><span class="note">Intensidad del destello</span><div class="bsi">${BI.map(([k,n])=>`<button type="button" class="pgb${(c.bi||'sutil')===k?' sel':''}" data-bi="${k}" data-bit="${k}">${n}</button>`).join('')}</div><div class="bsv"><button type="button" class="btn">Botón</button><button type="button" class="btn ghost">Secundario</button><span class="call" aria-hidden="true">${CALLI}</span><span class="wa" aria-hidden="true">${WAI}</span><button type="button" class="chb">Chip</button></div></div></form></div>
   <div class="card"><h2>Avisos</h2><p class="note">Recibe una notificación un día antes de cada cobro. Funciona mientras la app esté abierta o instalada en el dispositivo.</p>${'Notification'in window?(c.notif&&Notification.permission==='granted'?'<p><b>Avisos activados.</b></p><button class="btn ghost" id="nf">Desactivar avisos</button>':'<button class="btn" id="nf">Activar avisos</button>'):'<p class="note">Tu navegador no admite notificaciones.</p>'}</div>
   <div class="card"><h2>Seguridad</h2><p class="note">Protege el acceso a la app en este dispositivo. El código de 4 a 6 dígitos sirve para recuperar la contraseña. Los respaldos .json no van cifrados.</p>${SEC?`<form id="fs"><label>Contraseña actual<input type="password" name="o" required></label><label>Nueva contraseña (mín. 4)<input type="password" name="p" minlength="4" required></label><label>Nuevo código de recuperación (4 a 6 dígitos)<input name="c" inputmode="numeric" pattern="[0-9]{4,6}" required></label><div class="full"><button class="btn">Guardar cambios</button> <button type="button" class="btn ghost" id="lk">Bloquear ahora</button> <button type="button" class="btn ghost" id="rm">Quitar contraseña</button></div></form>`:`<form id="fs"><label>Contraseña (mín. 4)<input type="password" name="p" minlength="4" required></label><label>Código de recuperación (4 a 6 dígitos)<input name="c" inputmode="numeric" pattern="[0-9]{4,6}" required></label><div class="full"><button class="btn">Activar contraseña</button></div></form>`}</div>
-  ${ntfCard()}${bioCard()}${copiasCard(true)}${soporteCard()}
+  ${ntfCard()}${fbCard()}${bioCard()}${copiasCard(true)}${soporteCard()}
   ${installHtml(true)}
   <div class="card"><h2>Diagnóstico de instalación</h2><div id="dg" class="note dg">Comprobando…</div></div>
   <div class="card"><h2>Acerca de</h2><p class="note">Préstamos y Cobros · versión ${APPV}. Tus datos se conservan cuando reemplazas el archivo por una versión nueva. Antes de actualizar, exporta un respaldo desde Reportes.</p><button class="btn ghost" id="bu">Buscar actualización</button></div>`;
@@ -778,7 +841,7 @@ function ajustes(){
   $('#pfb').onclick=()=>$('#pff').click();$('#pff').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)cropFoto(f)};
   const pq=$('#pfq');if(pq)pq.onclick=()=>{if(confirm('¿Quitar la foto de perfil?')){delete S.profile;save();applyProfile();ajustes()}};
   const nf=$('#nf');if(nf)nf.onclick=()=>{if(c.notif){c.notif=false;save();ajustes()}else enableNotif()};
-  ntfBind();
+  ntfBind();fbBind();
   $('#fs').onsubmit=async ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target));
     if(!/^\d{4,6}$/.test(f.c)){alert('El código debe tener de 4 a 6 dígitos.');return}
     if(SEC&&await hs(f.o,SEC.salt,SEC.alg)!==SEC.h){alert('La contraseña actual no es correcta.');return}

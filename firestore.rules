@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada dispositivo escribe solo su documento (el nombre es un código secreto largo). Nadie puede leer ni borrar desde la web.
+    match /dispositivos/{id} {
+      allow create, update: if request.resource.data.keys().hasOnly(['token','items','hour','updated','sent'])
+                            && request.resource.data.items.size() <= 40;
+      allow read, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

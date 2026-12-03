@@ -10,6 +10,7 @@ Aplicación web para controlar una cartera de préstamos: clientes, intereses, c
 - Cuotas en verde cuando se pagan, estado "Abonó" en pagos parciales y "Finalizado" al saldar la deuda.
 - Capital: aportes, retiros, dinero disponible para prestar, capital en la calle y ganancias.
 - Aviso un día antes del cobro (notificación del navegador) y botón de WhatsApp para avisar al cliente, con mensaje opcional por préstamo.
+- Avisos con Firebase (gratis): FCM + Firestore + GitHub Actions como reloj; 30 días programados; sigue `GUIA-FIREBASE.md`.
 - Avisos gratis en todos tus dispositivos (Ajustes > «Avisos en todos tus dispositivos»): con la app gratuita ntfy llegan al celular, tablet y computador aunque la app esté cerrada. Se crea un código privado, se programan los avisos de los próximos 3 días en ntfy.sh y se renuevan cada vez que se abre la app o cambian los datos. Por defecto no incluyen nombres ni valores; hora configurable, aviso de prueba y cambio de código.
 - Al crear un préstamo aparece su aprobación: valor aprobado, número de cuotas y todas las fechas de pago, como imagen para compartir (también desde «Ver aprobación» en el préstamo).
 - Pago en un toque: la próxima cuota aparece ya lista con su valor y el botón «Pagar»; también «Pagar todo el saldo». El pago manual o abono queda en «Otro valor o abono».
@@ -50,6 +51,11 @@ favicon.ico             Icono de la pestaña
 estado.json             Interruptor remoto (activa: true / false)
 icon-*.png              Icono «Esmeralda neón» (32 a 2048 px, PNG transparente), maskable, monocromo y apple-touch
 screenshot-*.png        Capturas para el diálogo de instalación
+firebase-config.js      Claves públicas de Firebase (se llenan una vez)
+enviar-avisos.mjs       Script que envía los avisos (lo ejecuta GitHub Actions)
+.github/workflows/avisos.yml  Reloj gratis cada 15 minutos (carpeta oculta)
+firestore.rules         Reglas de Firestore (se pegan en la consola)
+GUIA-FIREBASE.md        Guía paso a paso
 ```
 
 ## Actualizaciones futuras
@@ -90,6 +96,10 @@ screenshot-*.png        Capturas para el diálogo de instalación
 
 - 3.24: nuevo icono «Esmeralda neón» (tarjeta, ondas, flecha y barras en verde sobre cristal negro) en la app, el menú, los recibos, el escritorio, Android (adaptable y monocromo limpio), iPhone y `favicon.ico`; el dibujo queda completo y dentro de la zona segura. **Avisos gratis en todos los dispositivos** con ntfy.sh: `ntfCard()`, `ntfPlan()`, `ntfSync()`, `ntfSend()`, `ntfDel()` en `index.html`; ajuste opcional `cfg.ntf` (`on`, `topic`, `hour`, `names`, `sch`). Cada aviso usa un `sequence_id` por día (`cAAAAMMDD`) y se cancela o reemplaza si los pagos cambian. `sw.js` suma `notificationclick` y pasa a `cartera-v29`; `?v=14`. No cambia el esquema de datos (`VER` 4).
 
+- 3.25: avisos con Firebase (plan gratis Spark): `fbCard()`, `fbPlan()`, `fbSync()`, `fbEnable()` en `index.html` (ajuste opcional `cfg.fb`: `on`, `id`, `token`, `hour`, `names`). La app guarda en Firestore (`dispositivos/{id}`) los avisos de 30 días y `enviar-avisos.mjs` los envía por FCM cada 15 min desde GitHub Actions (secreto `FIREBASE_SERVICE_ACCOUNT`). `sw.js` suma el evento `push`, lee `firebase-config.js` siempre de la red y pasa a `cartera-v30`; `?v=15`. No cambia el esquema de datos (`VER` 4).
+
+- 3.26: un poco más de volumen 3D (sin cambiar colores): botones (`.btn`, `.ghost`, `.ofb`, `.pgb`, `.chb`, llamar/WhatsApp y menú) con borde inferior más marcado, brillo superior y sombra suave; tarjetas del Panel con relieve más profundo y tinte sutil del color principal; la vista Capital se envuelve en `.pn` y recibe el mismo diseño; campos de texto hundidos dentro de `.pn`. Solo CSS (bloque «v3.26» al final de `<style>`) y la envoltura `.pn` en `capital()`. No cambia el esquema de datos (`VER` 4). `sw.js` pasa a `cartera-v31`.
+
 ## Interruptor remoto (estado.json)
 
 `estado.json` va en la raíz junto a `index.html`. Para bloquear la app: `{"activa": false, "mensaje": "Texto que verá el usuario"}`. Para reactivarla: `{"activa": true}`. Se consulta al abrir, al volver a la app y cada 5 minutos. Si el archivo no existe o no se puede leer, la app sigue funcionando. Aun bloqueada, el usuario puede exportar su respaldo. `sw.js` nunca guarda este archivo en caché.
@@ -110,4 +120,4 @@ La instalación solo funciona abriendo la dirección https publicada en GitHub P
 - En Ajustes > "Diagnóstico de instalación" ves qué falta si no deja instalar.
 - Si ya la tenías instalada con otro icono, desinstálala y vuelve a instalarla.
 
-Icono maestro: `icon-2048.png` (PNG transparente). Para cambiar el logo, reemplaza los `icon-*.png`, el icono incrustado en `index.html` (constante `IC`) y sube el número `v` (ahora `?v=14`) en `manifest.webmanifest` e `index.html`, y el valor de `V` en `sw.js`.
+Icono maestro: `icon-2048.png` (PNG transparente). Para cambiar el logo, reemplaza los `icon-*.png`, el icono incrustado en `index.html` (constante `IC`) y sube el número `v` (ahora `?v=15`) en `manifest.webmanifest` e `index.html`, y el valor de `V` en `sw.js`.
