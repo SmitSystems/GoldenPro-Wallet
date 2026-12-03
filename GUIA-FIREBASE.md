@@ -174,6 +174,64 @@ La carpeta `.github` es «escondida» y a veces no se sube arrastrando. Se crea 
 
 ---
 
+## PARTE 11 — Sonido de identificación (versión 3.27)
+
+### La verdad corta (léela primero)
+Hay **dos situaciones**:
+
+| Situación | Qué suena | Quién lo decide |
+|---|---|---|
+| **App abierta** (en pantalla o en segundo plano reciente) | El sonido que elijas en la app (campana, moneda, doble tono, alarma suave o **tu propio archivo**) | **Tú, en la app** |
+| **App cerrada** | El sonido de notificaciones del celular o computador | **El sistema** (Android, Windows, Mac) |
+
+Los navegadores **no permiten** que una página web ponga su propio sonido a un aviso cuando está cerrada. Es una regla de seguridad de Google, Apple y Microsoft; no hay truco gratis para saltársela. Lo que sí puedes hacer es elegir **tú** qué sonido del sistema usa esta app (pasos abajo) para que sea único.
+
+### 11.1 Elegir el sonido dentro de la app (en cada dispositivo)
+1. Sube a GitHub los archivos nuevos: **index.html** y **sw.js** (Parte 7.2, igual que antes).
+2. Espera 1–2 minutos. Abre la app y toca **Actualizar** cuando salga «Hay una mejora lista».
+3. Ve a **Ajustes → «Sonido de aviso»**.
+4. En **Sonido** elige uno. Cada vez que cambias, suena una muestra.
+5. Mueve **Volumen** si quieres más o menos fuerte.
+6. Toca **Probar sonido** para oírlo otra vez.
+7. **Sonido propio:** elige «Mi propio sonido» → toca **«Elegir archivo»** → escoge un mp3, ogg o wav de **menos de 400 KB** (unos 20 segundos). Dice «Sonido guardado» y suena.
+8. Repite en cada dispositivo (celular, tablet, computador): cada uno guarda su propia elección.
+
+> Tip: si el archivo pesa mucho, recórtalo (en el celular sirve cualquier app de «recortar audio») o pásalo a mp3 de baja calidad.
+
+### 11.2 Elegir el sonido del sistema para cuando la app está cerrada
+
+**Android (celular o tablet)**
+1. Deja presionado el icono de la app → **Información de la app** (ℹ️).
+2. Toca **Notificaciones**.
+3. Toca la categoría que aparece (ej. **«Cobros»** o el nombre del navegador, si la instalaste como app web suele ser el de Chrome).
+4. Toca **Sonido** y elige uno de la lista, o **«Agregar»** para escoger un archivo tuyo.
+5. Deja **Importancia** en «Alta» o «Urgente» para que suene y aparezca arriba.
+Atajo: cuando llegue un aviso, **mantén presionado el aviso** → ⚙️ → **Sonido**.
+
+**iPhone / iPad**
+1. Instala la app (Compartir → «Agregar a pantalla de inicio») y ábrela desde ese icono.
+2. **Ajustes del iPhone → Notificaciones → Préstamos** → activa **Sonidos**.
+3. Apple **no deja** elegir un sonido distinto por app web: usa el tono de notificación estándar. (Sí puedes dejar el timbre fuerte.)
+
+**Windows (Chrome o Edge)**
+1. **Configuración → Sistema → Notificaciones** → busca Chrome/Edge o la app instalada → activa **«Reproducir un sonido cuando llegue una notificación»**.
+2. Para cambiar el sonido: **Panel de control → Sonido → pestaña Sonidos → «Notificación»** → elige el que quieras.
+
+**Mac**
+1. **Ajustes del Sistema → Notificaciones** → elige Chrome/Safari/la app → activa **«Reproducir sonido para notificaciones»**.
+
+### 11.3 Que no se pierda el aviso
+- Quita el modo **No molestar / Silencio / Concentración** para esta app.
+- Android: Ajustes → Batería → la app → **Sin restricciones**.
+- Sube el volumen de **notificaciones** (no solo el de multimedia).
+
+### 11.4 Probar
+1. En la app: **Ajustes → Avisos con Firebase → «Enviar aviso de prueba»**.
+2. Mantén la app abierta: en 15–20 minutos suena **tu** sonido y aparece el aviso.
+3. Cierra la app y repite: suena el **sonido del sistema** que dejaste en 11.2.
+
+---
+
 ## Si algo sale mal
 
 | Problema | Qué hacer |

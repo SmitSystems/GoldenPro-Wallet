@@ -100,6 +100,10 @@ GUIA-FIREBASE.md        Guía paso a paso
 
 - 3.26: un poco más de volumen 3D (sin cambiar colores): botones (`.btn`, `.ghost`, `.ofb`, `.pgb`, `.chb`, llamar/WhatsApp y menú) con borde inferior más marcado, brillo superior y sombra suave; tarjetas del Panel con relieve más profundo y tinte sutil del color principal; la vista Capital se envuelve en `.pn` y recibe el mismo diseño; campos de texto hundidos dentro de `.pn`. Solo CSS (bloque «v3.26» al final de `<style>`) y la envoltura `.pn` en `capital()`. No cambia el esquema de datos (`VER` 4). `sw.js` pasa a `cartera-v31`.
 
+- 3.27: sonido de identificación para los avisos de Firebase: tarjeta Ajustes > «Sonido de aviso» (`sndCard()`, `sndBind()`, `sndPlay()`), con 4 sonidos generados (campana, moneda, doble tono, alarma suave), volumen, archivo propio (máx. 400 KB) o «solo el del sistema»; se guarda por dispositivo en `localStorage` (`cartera_snd`, `cartera_snd_custom`), no en el respaldo. `sw.js` envía el mensaje `SONAR` a la app abierta cuando llega un push, añade vibración y `renotify`, y pasa a `cartera-v32`. Con la app cerrada el sonido lo decide el sistema (GUIA-FIREBASE.md, parte 11). No cambia el esquema de datos (`VER` 4).
+
+- 3.28: icono «Esmeralda 3D» con más volumen: borde biselado con luz arriba-izquierda, brillo de cristal en la parte superior, relieve extra en la tarjeta, flecha y barras, y sombra de botón; se regeneran todos los `icon-*.png` (32 a 2048 px), maskable 192/512, monocromo 512, `apple-touch-icon.png`, `favicon.ico` y la constante `IC`. Se sube `?v=16` y `sw.js` pasa a `cartera-v33`. No cambia el esquema de datos (`VER` 4).
+
 ## Interruptor remoto (estado.json)
 
 `estado.json` va en la raíz junto a `index.html`. Para bloquear la app: `{"activa": false, "mensaje": "Texto que verá el usuario"}`. Para reactivarla: `{"activa": true}`. Se consulta al abrir, al volver a la app y cada 5 minutos. Si el archivo no existe o no se puede leer, la app sigue funcionando. Aun bloqueada, el usuario puede exportar su respaldo. `sw.js` nunca guarda este archivo en caché.
@@ -120,4 +124,4 @@ La instalación solo funciona abriendo la dirección https publicada en GitHub P
 - En Ajustes > "Diagnóstico de instalación" ves qué falta si no deja instalar.
 - Si ya la tenías instalada con otro icono, desinstálala y vuelve a instalarla.
 
-Icono maestro: `icon-2048.png` (PNG transparente). Para cambiar el logo, reemplaza los `icon-*.png`, el icono incrustado en `index.html` (constante `IC`) y sube el número `v` (ahora `?v=15`) en `manifest.webmanifest` e `index.html`, y el valor de `V` en `sw.js`.
+Icono maestro: `icon-2048.png` (PNG transparente). Para cambiar el logo, reemplaza los `icon-*.png`, el icono incrustado en `index.html` (constante `IC`) y sube el número `v` (ahora `?v=16`) en `manifest.webmanifest` e `index.html`, y el valor de `V` en `sw.js`.
