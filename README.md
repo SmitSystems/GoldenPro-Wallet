@@ -85,6 +85,8 @@ screenshot-*.png        Capturas para el diálogo de instalación
 
 - 3.22: nuevo icono «Alto relieve» dorado sobre cristal negro, completo y sin recortes (el dibujo queda dentro de la zona segura para Android adaptable). Se regeneran todos los `icon-*.png` (32 a 2048 px), maskable 192/512 (a sangre completa), monocromo 512 limpio, `apple-touch-icon.png` 180 y `favicon.ico` (16 a 256), y se actualiza la constante `IC` de `index.html`. Se sube `?v=13` y `sw.js` pasa a `cartera-v27`. No cambia el esquema de datos (`VER` 4).
 
+- 3.23: las tarjetas del Panel (indicadores y bloques de cobros) usan el mismo volumen y luminosidad que los botones: relieve 3D, borde con destello de color (`--edge`) y brillo suave en los indicadores, con modo oscuro, `data-bi` y `prefers-reduced-motion`. El Panel se envuelve en `.pn`; solo cambia el CSS (bloque «v3.23») y esa envoltura. No cambia el esquema de datos (`VER` 4). `sw.js` pasa a `cartera-v28`.
+
 ## Interruptor remoto (estado.json)
 
 `estado.json` va en la raíz junto a `index.html`. Para bloquear la app: `{"activa": false, "mensaje": "Texto que verá el usuario"}`. Para reactivarla: `{"activa": true}`. Se consulta al abrir, al volver a la app y cada 5 minutos. Si el archivo no existe o no se puede leer, la app sigue funcionando. Aun bloqueada, el usuario puede exportar su respaldo. `sw.js` nunca guarda este archivo en caché.
