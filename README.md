@@ -18,7 +18,7 @@ Aplicación web para controlar una cartera de préstamos: clientes, intereses, c
 - Varios préstamos por cliente, cada uno independiente (código P-001, P-002…): el formulario avisa si el cliente ya tiene otros y se salta de uno a otro desde el cliente o desde el préstamo.
 - Recibo por WhatsApp (imagen y texto) con el estado de todos los préstamos del cliente; al terminar de pagar uno avisa que quedó finalizado y cuáles siguen vigentes.
 - Botón de llamada (y WhatsApp) junto a cada cliente, préstamo y aviso.
-- Botones con relieve y destello sutil; 6 gamas de color en Ajustes (verde, azul, violeta, rosa, naranja y dorado).
+- Botones con volumen, relieve y destello de color sutil en los bordes; en Ajustes > Apariencia se elige entre 8 estilos (Ópalo, Aurora, Oro champán, Zafiro, Cuarzo rosa, Ámbar, Plata, Sin color) y la intensidad (sutil, media, apagado). 6 gamas de color principal (verde, azul, violeta, rosa, naranja y dorado).
 - Perfil con nombre y foto con encuadre circular; aparece en el menú y en los recibos.
 - Botón de sol/luna en la cabecera para cambiar entre tema claro y oscuro.
 - Diseño tipo dashboard: menú lateral con iconos en el computador y barra inferior en el celular. Tema claro con fondo blanco y tema oscuro casi negro.
@@ -78,6 +78,8 @@ screenshot-*.png        Capturas para el diálogo de instalación
 - 3.18: nuevo diseño tipo dashboard: menú lateral con iconos en escritorio y barra inferior en el móvil; tema claro con fondo blanco y tema oscuro casi negro (`--bg`, `--soft`, `--card`, `--line`). Solo cambia el aspecto (HTML/CSS y la función `nav()`); no se toca la lógica ni los datos. No cambia el esquema de datos (`VER` 4): los datos existentes se conservan.
 
 - 3.19: icono dorado «Cristal negro» (todos los tamaños, maskable, monocromo Android, apple-touch y favicon.ico); varios préstamos independientes por cliente (aviso en el formulario y chips para saltar entre ellos); recibo por WhatsApp con el estado de todos los préstamos y aviso de préstamo finalizado / vigentes (`loanLines()`); botón de llamada (`callA()`) en clientes, préstamos y avisos; botones con relieve y destello y sexta gama de color «dorado»; perfil con nombre (`S.biz`) y foto (`S.profile.foto`, campo opcional) con encuadre circular. No cambia el esquema de datos (`VER` 4): los datos y copias existentes se conservan.
+
+- 3.20: botones con más volumen y borde con destello de color sutil, con selector de 8 estilos e intensidad en Ajustes > Apariencia (`cfg.bs`, `cfg.bi`, campos opcionales con valor por defecto); los botones redondos de llamada y WhatsApp usan el mismo relieve; el botón de llamada (`callA()`, enlace `tel:`) abre la app de teléfono del dispositivo y `telNum()` ya no antepone +57 a números cortos. No cambia el esquema de datos (`VER` 4): los datos y copias existentes se conservan. `sw.js` pasa a `cartera-v25`.
 
 ## Interruptor remoto (estado.json)
 
