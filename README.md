@@ -83,6 +83,8 @@ screenshot-*.png        Capturas para el diálogo de instalación
 
 - 3.21: relieve 3D en el resto de botones: menú lateral y barra inferior (el activo se ve hundido), chips de préstamos (`.lch`), selector de color (`.swb`, esfera con brillo), botón de tema (`.tgl`), perfil (`.sbp`, `.avi`), cerrar de avisos (`.x`) y «Otro valor o abono». Hunden al tocarse, tienen modo oscuro y reutilizan `--edge`, `--ro` y la intensidad de Ajustes > Apariencia (`data-bi`); respetan `prefers-reduced-motion`. Solo cambia el CSS (bloque «v3.21» al final de `<style>`). No cambia el esquema de datos (`VER` 4). `sw.js` pasa a `cartera-v26`.
 
+- 3.22: nuevo icono «Alto relieve» dorado sobre cristal negro, completo y sin recortes (el dibujo queda dentro de la zona segura para Android adaptable). Se regeneran todos los `icon-*.png` (32 a 2048 px), maskable 192/512 (a sangre completa), monocromo 512 limpio, `apple-touch-icon.png` 180 y `favicon.ico` (16 a 256), y se actualiza la constante `IC` de `index.html`. Se sube `?v=13` y `sw.js` pasa a `cartera-v27`. No cambia el esquema de datos (`VER` 4).
+
 ## Interruptor remoto (estado.json)
 
 `estado.json` va en la raíz junto a `index.html`. Para bloquear la app: `{"activa": false, "mensaje": "Texto que verá el usuario"}`. Para reactivarla: `{"activa": true}`. Se consulta al abrir, al volver a la app y cada 5 minutos. Si el archivo no existe o no se puede leer, la app sigue funcionando. Aun bloqueada, el usuario puede exportar su respaldo. `sw.js` nunca guarda este archivo en caché.
@@ -103,4 +105,4 @@ La instalación solo funciona abriendo la dirección https publicada en GitHub P
 - En Ajustes > "Diagnóstico de instalación" ves qué falta si no deja instalar.
 - Si ya la tenías instalada con otro icono, desinstálala y vuelve a instalarla.
 
-Icono maestro: `icon-2048.png` (PNG transparente). Para cambiar el logo, reemplaza los `icon-*.png`, el icono incrustado en `index.html` (constante `IC`) y sube el número `v` (ahora `?v=12`) en `manifest.webmanifest` e `index.html`, y el valor de `V` en `sw.js`.
+Icono maestro: `icon-2048.png` (PNG transparente). Para cambiar el logo, reemplaza los `icon-*.png`, el icono incrustado en `index.html` (constante `IC`) y sube el número `v` (ahora `?v=13`) en `manifest.webmanifest` e `index.html`, y el valor de `V` en `sw.js`.
