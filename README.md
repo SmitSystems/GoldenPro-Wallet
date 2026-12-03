@@ -81,6 +81,8 @@ screenshot-*.png        Capturas para el diálogo de instalación
 
 - 3.20: botones con más volumen y borde con destello de color sutil, con selector de 8 estilos e intensidad en Ajustes > Apariencia (`cfg.bs`, `cfg.bi`, campos opcionales con valor por defecto); los botones redondos de llamada y WhatsApp usan el mismo relieve; el botón de llamada (`callA()`, enlace `tel:`) abre la app de teléfono del dispositivo y `telNum()` ya no antepone +57 a números cortos. No cambia el esquema de datos (`VER` 4): los datos y copias existentes se conservan. `sw.js` pasa a `cartera-v25`.
 
+- 3.21: relieve 3D en el resto de botones: menú lateral y barra inferior (el activo se ve hundido), chips de préstamos (`.lch`), selector de color (`.swb`, esfera con brillo), botón de tema (`.tgl`), perfil (`.sbp`, `.avi`), cerrar de avisos (`.x`) y «Otro valor o abono». Hunden al tocarse, tienen modo oscuro y reutilizan `--edge`, `--ro` y la intensidad de Ajustes > Apariencia (`data-bi`); respetan `prefers-reduced-motion`. Solo cambia el CSS (bloque «v3.21» al final de `<style>`). No cambia el esquema de datos (`VER` 4). `sw.js` pasa a `cartera-v26`.
+
 ## Interruptor remoto (estado.json)
 
 `estado.json` va en la raíz junto a `index.html`. Para bloquear la app: `{"activa": false, "mensaje": "Texto que verá el usuario"}`. Para reactivarla: `{"activa": true}`. Se consulta al abrir, al volver a la app y cada 5 minutos. Si el archivo no existe o no se puede leer, la app sigue funcionando. Aun bloqueada, el usuario puede exportar su respaldo. `sw.js` nunca guarda este archivo en caché.
