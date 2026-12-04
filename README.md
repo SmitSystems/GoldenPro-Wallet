@@ -6,6 +6,7 @@ Aplicación web para controlar una cartera de préstamos: clientes, intereses, c
 
 - Clientes con notas y observaciones, búsqueda y edición. Al guardar un cliente nuevo la app ofrece crear su préstamo, y cada cliente tiene el atajo «Crear préstamo».
 - Cada préstamo es independiente: se elige el cliente de forma explícita (sin cliente preseleccionado por defecto), lleva su propio código (P-001, P-002…), sus cuotas y sus pagos, y se confirma antes de crearlo.
+- Verificación de datos (v3.35): en Reportes hay un resumen único (préstamos activos, finalizados, en mora, total prestado histórico, capital en la calle, saldo, vencido) con una «huella de datos». Si migras el mismo archivo a dos apps con esta versión, la huella debe ser igual: si lo es, los datos son idénticos. Al importar, la app compara el resumen que trae el archivo con lo que calcula y avisa si algo cambió; al exportar, el respaldo ya incluye ese resumen. Fusionar ya no une clientes distintos que solo comparten el nombre.
 - Préstamos con interés simple o sobre saldo, mora, observaciones y filtros por estado.
 - Cuotas en verde cuando se pagan, estado "Abonó" en pagos parciales y "Finalizado" al saldar la deuda.
 - Capital: aportes, retiros, dinero disponible para prestar, capital en la calle y ganancias.
