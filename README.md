@@ -105,6 +105,7 @@ GUIA-FIREBASE.md        Guía paso a paso
 
 - 3.28: icono «Esmeralda 3D» con más volumen: borde biselado con luz arriba-izquierda, brillo de cristal en la parte superior, relieve extra en la tarjeta, flecha y barras, y sombra de botón; se regeneran todos los `icon-*.png` (32 a 2048 px), maskable 192/512, monocromo 512, `apple-touch-icon.png`, `favicon.ico` y la constante `IC`. Se sube `?v=16` y `sw.js` pasa a `cartera-v33`. No cambia el esquema de datos (`VER` 4).
 
+- 3.33: corrección del importador de datos. El selector ya no filtra por extensión (antes solo dejaba elegir `.json` y no se veían otros archivos) y reconoce exportaciones de versiones anteriores: claves en español o inglés (`clientes`, `prestamos`, `pagos`…), listas anidadas, montos con formato colombiano ($1.000.000), fechas dd/mm/aaaa, respaldos de `rescate.html`, y listas de clientes en `.csv`. Si el archivo es de Excel (.xlsx) avisa que debe guardarse como CSV. «Fusionar» evita duplicar clientes por documento o por nombre y teléfono. Revisión ortográfica completa.
 - 3.29: tres sonidos más en «Sonido de aviso» (timbre de puerta, burbuja, fanfarria; ahora 7 más archivo propio), se incluye `.github/workflows/avisos.yml` (copia `avisos.yml.txt`, con `firebase-admin@12`) y `GUIA-FIREBASE.md` rehecha con lista de control y partes 10–12 (sonido). `sw.js` pasa a `cartera-v34`. No cambia el esquema de datos (`VER` 4).
 
 ## Interruptor remoto (estado.json)

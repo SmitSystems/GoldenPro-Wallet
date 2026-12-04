@@ -258,7 +258,7 @@ nav#nav button.on{box-shadow:inset 0 3px 6px rgba(0,0,0,.22),inset 0 0 0 1px col
 <div id="lock" hidden></div>
 <dialog id="dlg"></dialog>
 <dialog id="rc"></dialog>
-<input type="file" id="fi" accept=".json,application/json" hidden>
+<input type="file" id="fi" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true">
 <script src="firebase-config.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -266,7 +266,7 @@ const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const DAYS={d:1,s:7,q:15,m:30},FN={d:'Diaria',s:'Semanal',q:'Quincenal',m:'Mensual'};
-const APPV='3.32',VER=4,MIG={3:r=>{let n=0;r.loans.forEach(l=>{if(!l.code)l.code='P-'+String(++n).padStart(3,'0')})}};/* migraciones futuras: MIG[n]=s=>{...} convierte datos de la versión n a n+1 sin perder nada */
+const APPV='3.33',VER=4,MIG={3:r=>{let n=0;r.loans.forEach(l=>{if(!l.code)l.code='P-'+String(++n).padStart(3,'0')})}};/* migraciones futuras: MIG[n]=s=>{...} convierte datos de la versión n a n+1 sin perder nada */
 function migrate(r){r=r||{};r.clients=r.clients||[];r.loans=r.loans||[];r.pays=r.pays||[];r.cap=r.cap||[];r.cfg=Object.assign({theme:'auto',accent:'verde',bg:'liso',bs:'opalo',bi:'sutil',notif:false},r.cfg||{});let v=r.v||1;while(v<VER){(MIG[v]||(()=>{}))(r);v++}r.v=VER;return r}
 let S=migrate();
 const newCode=()=>'P-'+String(Math.max(0,...S.loans.map(l=>+String(l.code||'').replace(/\D/g,'')||0))+1).padStart(3,'0');
@@ -877,7 +877,7 @@ function receipt(pid,fresh){
     bind:()=>{$('#cpr').onclick=()=>receiptPrint(pid);const u=$('#cud');if(u)u.onclick=()=>{if(!confirm('¿Deshacer este pago?'))return;S.pays=S.pays.filter(x=>x.id!==pid);save();LASTPAY=0;$('#rc').close();if($('#dlg').open)openLoan(l.id);render()}}});
 }
 /* Novedades (se muestran una vez por versión) */
-const NEWS=['Buscador de clientes: al crear o editar un préstamo escribe el nombre, el teléfono o la cédula y el cliente aparece al instante, sin recorrer la lista. Funciona con cientos de clientes.','Editar préstamo: en el detalle de cada préstamo, el botón «✏️ Editar préstamo» permite corregir cliente, monto, interés, cuotas, frecuencia, fecha, mora y mensajes. Los pagos y el código se conservan y las cuotas se recalculan.','Recibos y avisos de WhatsApp solo con información vigente: el estado de sus préstamos muestra únicamente los préstamos activos; los finalizados antes ya no aparecen.','Avisos con Firebase y sonido: elige tu sonido de aviso en Ajustes > «Sonido de aviso» (7 sonidos, volumen o un archivo tuyo). Sigue GUIA-FIREBASE.md para configurarlo.','Nuevo icono en 3D ultra realista: más volumen, borde biselado con luz, brillo de cristal y sombra, para que se vea como un botón de verdad. Si ya tenías la app instalada, desinstálala y vuelve a instalarla para ver el icono nuevo.','Sonido de aviso: en Ajustes > «Sonido de aviso» elige el sonido de identificación (campana, moneda, doble tono, alarma suave o un archivo tuyo) y el volumen; suena cuando llega un aviso con la app abierta. Con la app cerrada suena el sonido del sistema, que se cambia desde los ajustes del celular (mira GUIA-FIREBASE.md, parte 11).','Más volumen 3D: botones, menú y tarjetas del Panel y de Capital con relieve más marcado, borde inferior y campos hundidos, con los mismos colores.','Avisos con Firebase (gratis): en Ajustes > «Avisos con Firebase» recibe los avisos de cobro push aunque la app esté cerrada. Sigue GUIA-FIREBASE.md para configurarlo.','Nuevo icono «Esmeralda neón» en la app, el escritorio, el menú y los recibos.','Avisos gratis en todos tus dispositivos: en Ajustes > «Avisos en todos tus dispositivos» crea tu código privado, instala la app gratuita ntfy y recibe el aviso de cobro aunque la app esté cerrada.','Las tarjetas del Panel tienen ahora el mismo volumen y luminosidad que los botones: relieve 3D, borde con destello de color y brillo suave, con el estilo e intensidad que elijas en Ajustes > Apariencia.','Nuevo icono de la app: completo (sin recortes), en alto relieve dorado sobre cristal negro, con versiones para escritorio, Android (adaptable y monocromo) e iPhone. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Todos los botones de la app tienen relieve y volumen 3D, y se hunden al tocarlos.','Todos los botones tienen ahora relieve y volumen 3D: menú de navegación, chips de préstamos, selector de color, botón de tema, perfil, cerrar y «Otro valor o abono». Se hunden al tocarlos y respetan el estilo e intensidad que elijas en Ajustes > Apariencia.','Botones con más volumen y destello de color sutil en los bordes. En Ajustes > Apariencia puedes elegir entre 8 estilos (Ópalo, Aurora, Oro champán, Zafiro, Cuarzo rosa, Ámbar, Plata y Sin color) y la intensidad (sutil, media o apagada).','Los botones de llamada y de WhatsApp tienen el mismo relieve; el de llamada abre directamente la app de teléfono del dispositivo.','Nuevo icono dorado «Cristal negro» para la app y el programa. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Varios préstamos por cliente: cada uno es independiente (cuotas, pagos y saldo propios). El formulario te avisa cuando el cliente ya tiene otros y puedes saltar de uno a otro desde el cliente o desde el préstamo.','El recibo por WhatsApp (imagen y texto) muestra el estado de todos los préstamos del cliente y, cuando termina de pagar uno, avisa que quedó finalizado y cuáles siguen vigentes.','Botón de llamada junto a cada cliente, préstamo y aviso: abre la app de llamadas del dispositivo.','Botones con relieve y destello sutil, con 6 gamas de color para elegir en Ajustes.','Perfil con nombre y foto, con encuadre circular; aparece en el menú y en los recibos.','Nuevo diseño tipo dashboard: menú lateral con iconos en el computador y barra inferior en el celular; tema claro con fondo blanco y tema oscuro casi negro. Tus datos no cambian.','Nuevo botón «Pagar solo intereses»: si el cliente no puede pagar la cuota completa, abona solo el interés; la cuota se aplaza un período, no queda en mora y el capital no cambia. Genera su recibo.','Nuevo botón «🎁 Ofrecer crédito»: envía por WhatsApp un mensaje cordial (texto e imagen) a los clientes que finalizaron, están por finalizar o al día, con el valor disponible opcional.','En Reportes: «Estado de clientes» con filtros Al día, Por finalizar, Finalizados y En mora, y recibo por WhatsApp (estado de cuenta o paz y salvo) para enviar cuantas veces quieras.','En el Panel: aviso de clientes por terminar o recién finalizados para ofrecerles un nuevo crédito.','Al crear un préstamo aparece la aprobación con el número de cuotas y todas las fechas de pago, lista para compartir como imagen.','Pago en un toque: la próxima cuota ya aparece lista, solo toca «Pagar».','El recibo de pago ahora es una imagen para compartir, con cuotas pagadas y pendientes.','La app descarga las mejoras cuando hay internet y te avisa para que las aceptes. Tus datos no se tocan.','Cada cuota tiene su botón «Pagar» y se muestra la mora por línea.','Respaldo: exportar e importar (fusionando o reemplazando) y copias internas con restauración.','Huella / Face ID para entrar, con la opción «Mantener la huella siempre activa» y «Reasignar huella».'];
+const NEWS=['Importar datos corregido: ahora puedes subir cualquier archivo (.json, .txt, .csv o sin extensión) y la app reconoce las exportaciones de versiones anteriores de clientes, préstamos y pagos, convirtiéndolas sola.','Buscador de clientes: al crear o editar un préstamo escribe el nombre, el teléfono o la cédula y el cliente aparece al instante, sin recorrer la lista. Funciona con cientos de clientes.','Editar préstamo: en el detalle de cada préstamo, el botón «✏️ Editar préstamo» permite corregir cliente, monto, interés, cuotas, frecuencia, fecha, mora y mensajes. Los pagos y el código se conservan y las cuotas se recalculan.','Recibos y avisos de WhatsApp solo con información vigente: el estado de sus préstamos muestra únicamente los préstamos activos; los finalizados antes ya no aparecen.','Avisos con Firebase y sonido: elige tu sonido de aviso en Ajustes > «Sonido de aviso» (7 sonidos, volumen o un archivo tuyo). Sigue GUIA-FIREBASE.md para configurarlo.','Nuevo icono en 3D ultra realista: más volumen, borde biselado con luz, brillo de cristal y sombra, para que se vea como un botón de verdad. Si ya tenías la app instalada, desinstálala y vuelve a instalarla para ver el icono nuevo.','Sonido de aviso: en Ajustes > «Sonido de aviso» elige el sonido de identificación (campana, moneda, doble tono, alarma suave o un archivo tuyo) y el volumen; suena cuando llega un aviso con la app abierta. Con la app cerrada suena el sonido del sistema, que se cambia desde los ajustes del celular (mira GUIA-FIREBASE.md, parte 11).','Más volumen 3D: botones, menú y tarjetas del Panel y de Capital con relieve más marcado, borde inferior y campos hundidos, con los mismos colores.','Avisos con Firebase (gratis): en Ajustes > «Avisos con Firebase» recibe los avisos de cobro push aunque la app esté cerrada. Sigue GUIA-FIREBASE.md para configurarlo.','Nuevo icono «Esmeralda neón» en la app, el escritorio, el menú y los recibos.','Avisos gratis en todos tus dispositivos: en Ajustes > «Avisos en todos tus dispositivos» crea tu código privado, instala la app gratuita ntfy y recibe el aviso de cobro aunque la app esté cerrada.','Las tarjetas del Panel tienen ahora el mismo volumen y luminosidad que los botones: relieve 3D, borde con destello de color y brillo suave, con el estilo e intensidad que elijas en Ajustes > Apariencia.','Nuevo icono de la app: completo (sin recortes), en alto relieve dorado sobre cristal negro, con versiones para escritorio, Android (adaptable y monocromo) e iPhone. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Todos los botones de la app tienen relieve y volumen 3D, y se hunden al tocarlos.','Todos los botones tienen ahora relieve y volumen 3D: menú de navegación, chips de préstamos, selector de color, botón de tema, perfil, cerrar y «Otro valor o abono». Se hunden al tocarlos y respetan el estilo e intensidad que elijas en Ajustes > Apariencia.','Botones con más volumen y destello de color sutil en los bordes. En Ajustes > Apariencia puedes elegir entre 8 estilos (Ópalo, Aurora, Oro champán, Zafiro, Cuarzo rosa, Ámbar, Plata y Sin color) y la intensidad (sutil, media o apagada).','Los botones de llamada y de WhatsApp tienen el mismo relieve; el de llamada abre directamente la app de teléfono del dispositivo.','Nuevo icono dorado «Cristal negro» para la app y el programa. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Varios préstamos por cliente: cada uno es independiente (cuotas, pagos y saldo propios). El formulario te avisa cuando el cliente ya tiene otros y puedes saltar de uno a otro desde el cliente o desde el préstamo.','El recibo por WhatsApp (imagen y texto) muestra el estado de todos los préstamos del cliente y, cuando termina de pagar uno, avisa que quedó finalizado y cuáles siguen vigentes.','Botón de llamada junto a cada cliente, préstamo y aviso: abre la app de llamadas del dispositivo.','Botones con relieve y destello sutil, con 6 gamas de color para elegir en Ajustes.','Perfil con nombre y foto, con encuadre circular; aparece en el menú y en los recibos.','Nuevo diseño tipo dashboard: menú lateral con iconos en el computador y barra inferior en el celular; tema claro con fondo blanco y tema oscuro casi negro. Tus datos no cambian.','Nuevo botón «Pagar solo intereses»: si el cliente no puede pagar la cuota completa, abona solo el interés; la cuota se aplaza un período, no queda en mora y el capital no cambia. Genera su recibo.','Nuevo botón «🎁 Ofrecer crédito»: envía por WhatsApp un mensaje cordial (texto e imagen) a los clientes que finalizaron, están por finalizar o al día, con el valor disponible opcional.','En Reportes: «Estado de clientes» con filtros Al día, Por finalizar, Finalizados y En mora, y recibo por WhatsApp (estado de cuenta o paz y salvo) para enviar cuantas veces quieras.','En el Panel: aviso de clientes por terminar o recién finalizados para ofrecerles un nuevo crédito.','Al crear un préstamo aparece la aprobación con el número de cuotas y todas las fechas de pago, lista para compartir como imagen.','Pago en un toque: la próxima cuota ya aparece lista, solo toca «Pagar».','El recibo de pago ahora es una imagen para compartir, con cuotas pagadas y pendientes.','La app descarga las mejoras cuando hay internet y te avisa para que las aceptes. Tus datos no se tocan.','Cada cuota tiene su botón «Pagar» y se muestra la mora por línea.','Respaldo: exportar e importar (fusionando o reemplazando) y copias internas con restauración.','Huella / Face ID para entrar, con la opción «Mantener la huella siempre activa» y «Reasignar huella».'];
 function showNews(){const c=S.cfg;if(c.seenV===APPV)return;const first=!c.seenV&&!S.clients.length&&!S.loans.length;c.seenV=APPV;save();if(first)return;
   const r=$('#rc');document.body.classList.remove('rcp');r.onclose=null;r.innerHTML='<h2>✨ Novedades · versión '+APPV+'</h2><ul>'+NEWS.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul><p class="note">Tus clientes, préstamos, pagos y capital siguen intactos.</p><p><button class="btn" id="nx">Entendido</button></p>';if(!r.open)r.showModal();$('#nx').onclick=()=>r.close()}
 /* Actualizaciones: se descargan solas con internet y el cliente las acepta con un toque */
@@ -974,18 +974,147 @@ function autoCopy(){const a=copias(),t=a.find(x=>/^Automática/.test(x.why));if(
 function restoreCopy(id){const c=copias().find(x=>x.id===id);if(!c)return;if(!confirm('Se restaurará la copia del '+new Date(c.ts).toLocaleString('es-CO')+' ('+c.n[0]+' clientes, '+c.n[1]+' préstamos, '+c.n[2]+' pagos). Antes se guarda una copia de tus datos actuales. ¿Continuar?'))return;let d;try{d=JSON.parse(c.d)}catch(e){alert('La copia está dañada.');return}mkCopy('Antes de restaurar');S=migrate(d);save();applyTheme();render();alert('Copia restaurada.')}
 function copiasCard(btns){const a=copias();return`<div class="card cps"><h2>${btns?'Respaldo y copias internas':'Copias internas'}</h2>${btns?'<p class="note">Exporta un archivo .json para guardarlo en tu correo o Drive, o impórtalo para recuperar tu cartera.</p><p><button class="btn" data-act="bk">Exportar respaldo</button> <button class="btn ghost" data-act="im">Importar respaldo</button></p>':''}<p class="note">La app guarda sola una copia al día (las últimas 5) dentro de este dispositivo. Sirven para deshacer un error, pero no reemplazan el respaldo en archivo.</p><p><button class="btn ghost" data-act="cn">Crear copia ahora</button></p>${a.length?a.map(c=>`<div class="row"><div><b>${new Date(c.ts).toLocaleString('es-CO')}</b><small>${esc(c.why)} · ${c.n[0]} clientes · ${c.n[1]} préstamos · ${c.n[2]} pagos</small></div><span><a class="lk" data-act="cr" data-id="${c.id}">Restaurar</a> · <a class="lk" data-act="cd" data-id="${c.id}">Eliminar</a></span></div>`).join(''):'<p class="empty">Aún no hay copias internas.</p>'}</div>`}
 function exportBackup(){S.lastBackup=today();save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='cartera-respaldo-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function importBackup(f){const r=new FileReader();r.onerror=()=>alert('No se pudo leer el archivo.');r.onload=()=>{let d;try{d=JSON.parse(r.result);if(!d||!Array.isArray(d.clients)||!Array.isArray(d.loans)||!Array.isArray(d.pays))throw 0}catch(x){alert('El archivo no es un respaldo válido.');return}
-  const dg=$('#rc');document.body.classList.remove('rcp');dg.onclose=null;
-  dg.innerHTML='<h2>Importar respaldo</h2><p>El archivo trae <b>'+d.clients.length+'</b> clientes, <b>'+d.loans.length+'</b> préstamos y <b>'+d.pays.length+'</b> pagos.</p><div class="cbt" style="position:static"><button class="btn" id="imf">Fusionar con lo actual</button><button class="btn ghost" id="imr">Reemplazar todo</button><button class="btn ghost" id="imc">Cancelar</button></div><p class="note"><b>Fusionar</b> agrega lo que falta y no borra ni cambia nada de lo que ya tienes. <b>Reemplazar</b> deja la app exactamente como el respaldo. En ambos casos se guarda antes una copia interna de tus datos actuales.</p>';
-  if(!dg.open)dg.showModal();
-  $('#imc').onclick=()=>dg.close();
-  $('#imr').onclick=()=>{mkCopy('Antes de importar');S=migrate(d);save();applyTheme();dg.close();render();alert('Respaldo importado: '+S.clients.length+' clientes, '+S.loans.length+' préstamos, '+S.pays.length+' pagos.')};
-  $('#imf').onclick=()=>{mkCopy('Antes de fusionar');d=migrate(d);const add=(A,B)=>{const ids=new Set(A.map(x=>x.id));let n=0;B.forEach(x=>{if(x&&x.id&&!ids.has(x.id)){A.push(x);ids.add(x.id);n++}});return n};
-    const nc=add(S.clients,d.clients);let nl=0;const codes=new Set(S.loans.map(l=>l.code));
-    d.loans.forEach(l=>{if(!l||!l.id||S.loans.some(x=>x.id===l.id))return;if(!l.code||codes.has(l.code))l.code=newCode();codes.add(l.code);S.loans.push(l);nl++});
-    const lid=new Set(S.loans.map(l=>l.id));const np=add(S.pays,d.pays.filter(p=>p&&lid.has(p.loan)));const ncp=add(S.cap,d.cap||[]);
-    S.nextNo=Math.max(S.nextNo||0,d.nextNo||0,S.pays.length);save();dg.close();render();alert('Fusión lista. Se agregaron '+nc+' clientes, '+nl+' préstamos, '+np+' pagos y '+ncp+' movimientos de capital.')}};
-  r.readAsText(f)}
+/* ===== Importador universal: acepta el respaldo de esta app y las exportaciones de versiones anteriores (.json, .txt, .csv, .bak, sin extensión…) ===== */
+const MIGK={
+  clients:['clients','clientes','customers','deudores','cliente'],
+  loans:['loans','prestamos','préstamos','creditos','créditos','credits','prestamo','préstamo'],
+  pays:['pays','pagos','payments','abonos','cobros','pago'],
+  cap:['cap','capital','movimientos','caja','aportes']
+};
+const mNorm=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function mPick(o,names){if(!o||typeof o!=='object')return undefined;const m={};Object.keys(o).forEach(k=>{m[mNorm(k)]=k});for(const n of names){const k=m[mNorm(n)];if(k!==undefined&&o[k]!==null&&o[k]!==undefined&&o[k]!=='')return o[k]}return undefined}
+function mNum(v){if(typeof v==='number')return isFinite(v)?v:NaN;let s=String(v==null?'':v).replace(/[^\d.,-]/g,'');if(!s)return NaN;
+  if(s.includes('.')&&s.includes(','))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+  else if(s.includes(',')){s=/^-?\d{1,3}(,\d{3})+$/.test(s)?s.replace(/,/g,''):s.replace(',','.')}
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  const n=parseFloat(s);return isFinite(n)?n:NaN}
+function mDate(v){if(v==null||v==='')return '';if(typeof v==='number'){const d=new Date(v>1e11?v:v*1000);return isNaN(d)?'':d.toISOString().slice(0,10)}
+  const s=String(v).trim();let m=s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+  m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  const d=new Date(s);return isNaN(d)?'':d.toISOString().slice(0,10)}
+function mHash(s){let h=5381;s=String(s);for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function mFreq(v){const s=mNorm(v);if(!s)return 'm';if(DAYS[s])return s;if(/^(d|dia|diari|daily)/.test(s))return 'd';if(/^(s|sem|week)/.test(s))return 's';if(/^(q|quin|biweek|15)/.test(s))return 'q';return 'm'}
+function mMetodo(v){const s=mNorm(v);return /saldo|balance|decrec|frances|reduc/.test(s)?'saldo':'simple'}
+function mText(buf){const u=new Uint8Array(buf);let enc='utf-8';if(u[0]===0xFF&&u[1]===0xFE)enc='utf-16le';else if(u[0]===0xFE&&u[1]===0xFF)enc='utf-16be';
+  try{return new TextDecoder(enc,{fatal:true}).decode(buf).replace(/^\uFEFF/,'')}catch(e){return new TextDecoder('windows-1252').decode(buf)}}
+function mCsv(t){const first=t.split(/\r?\n/).find(l=>l.trim())||'';const sep=[';','\t',','].map(c=>[c,first.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===sep){row.push(cur);cur=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cur);cur='';if(row.some(x=>x.trim()))rows.push(row);row=[]}else cur+=c}
+  row.push(cur);if(row.some(x=>x.trim()))rows.push(row);if(rows.length<2)return [];
+  const h=rows[0].map(x=>x.trim());return rows.slice(1).map(r=>{const o={};h.forEach((k,i)=>{if(k)o[k]=(r[i]||'').trim()});return o})}
+function mFind(o,depth){/* busca las listas de clientes/préstamos/pagos aunque estén dentro de otro objeto */
+  if(!o||typeof o!=='object'||depth>4)return null;
+  if(Array.isArray(o))return null;
+  const found={};let any=false;
+  Object.keys(o).forEach(k=>{const nk=mNorm(k);for(const t in MIGK){if(MIGK[t].some(a=>mNorm(a)===nk)&&Array.isArray(o[k])&&!found[t]){found[t]=o[k];any=true}}});
+  if(any)return found;
+  for(const k of Object.keys(o)){let v=o[k];if(typeof v==='string'&&/^\s*[\[{]/.test(v)){try{v=JSON.parse(v)}catch(e){continue}}
+    const r=mFind(v,depth+1);if(r)return r}
+  return null}
+function parseImport(buf,fname){
+  let t=mText(buf);if(t.slice(0,2)==='PK')throw new Error('XLSX');
+  t=t.trim();if(!t)throw new Error('VACIO');
+  let raw=null,info='';
+  if(/^[\[{"]/.test(t)){try{raw=JSON.parse(t);if(typeof raw==='string')raw=JSON.parse(raw)}catch(e){raw=null}}
+  let lists=null,native=false;
+  if(raw&&typeof raw==='object'){
+    if(!Array.isArray(raw)){
+      let root=raw;
+      if(raw.localStorage&&typeof raw.localStorage==='object'){const k=Object.keys(raw.localStorage).find(k=>/prestamos_v1|cartera|prestamos/i.test(k)&&!/copias|sec|bio/i.test(k));if(k){try{root=JSON.parse(raw.localStorage[k])}catch(e){}}}
+      if(Array.isArray(root.clients)&&Array.isArray(root.loans)&&Array.isArray(root.pays)){native=true;lists={clients:root.clients,loans:root.loans,pays:root.pays,cap:Array.isArray(root.cap)?root.cap:[]};raw=root}
+      else lists=mFind(root,0);
+    }else{
+      const sample=raw.find(x=>x&&typeof x==='object')||{};
+      if(mPick(sample,['nombre','name','cliente','nombres'])!==undefined&&mPick(sample,['monto','capital','valor','amount'])===undefined)lists={clients:raw};
+      else if(mPick(sample,['monto','capital','valor','amount','prestado'])!==undefined&&mPick(sample,['cuotas','n','tasa','interes'])!==undefined)lists={loans:raw};
+      else lists={clients:raw}}
+  }else if(!raw){const rows=mCsv(t);if(rows.length)lists={clients:rows}}
+  if(!lists)throw new Error('FORMATO');
+  const C=[],L=[],P=[],K=[];let skip=0,conv=0;
+  const idMap=new Map();/* id viejo → id nuevo */
+  const rawC=(lists.clients||[]).filter(x=>x&&typeof x==='object');
+  const addClient=(o,i)=>{let nombre=mPick(o,['nombre','name','cliente','nombres','nombrecompleto','razonsocial','titular']);
+    const ap=mPick(o,['apellido','apellidos','lastname']);if(nombre!==undefined&&ap!==undefined&&!String(nombre).includes(String(ap)))nombre=nombre+' '+ap;
+    if(nombre===undefined)return null;nombre=String(nombre).trim();if(!nombre)return null;
+    const c=Object.assign({},o);MIGK.loans.forEach(k=>{Object.keys(c).forEach(x=>{if(mNorm(x)===mNorm(k)&&Array.isArray(c[x]))delete c[x]})});c.nombre=nombre;
+    const tel=mPick(o,['tel','telefono','celular','phone','movil','whatsapp','cel','telefonos']);c.tel=tel!==undefined?String(tel).trim():(o.tel||'');
+    const doc=mPick(o,['doc','documento','cedula','cc','nit','identificacion','dni','id_number','numerodocumento']);c.doc=doc!==undefined?String(doc).trim():(o.doc||'');
+    const dir=mPick(o,['dir','direccion','address','domicilio','barrio']);c.dir=dir!==undefined?String(dir).trim():(o.dir||'');
+    const nota=mPick(o,['nota','notas','obs','observaciones','observacion','comentario','comentarios']);c.nota=nota!==undefined?String(nota).trim():(o.nota||'');
+    const oid=mPick(o,['id','_id','uid','codigo','clienteid']);
+    c.id=oid!==undefined&&!(typeof oid==='number'&&false)?String(oid):'c'+mHash(nombre+'|'+c.doc+'|'+c.tel+'|'+i);
+    if(oid!==undefined)idMap.set(String(oid),c.id);idMap.set(mNorm(nombre),c.id);
+    if(!native)conv++;
+    C.push(c);return c};
+  rawC.forEach((o,i)=>{const c=addClient(o,i);if(!c){skip++;return}
+    const nested=mPick(o,MIGK.loans);if(Array.isArray(nested)&&!lists.loans)nested.forEach(l=>{if(l&&typeof l==='object')(lists._nl=lists._nl||[]).push(Object.assign({__cid:c.id},l))})});
+  const rawL=(lists.loans||lists._nl||[]).filter(x=>x&&typeof x==='object');
+  const codes=new Set();let nc=0;
+  const nextCode=()=>{let c;do{c='P-'+String(++nc).padStart(3,'0')}while(codes.has(c));return c};
+  rawL.forEach((o,i)=>{
+    const monto=mNum(mPick(o,['monto','capital','valor','amount','prestado','principal','montoprestado']));
+    const n=mNum(mPick(o,['n','cuotas','numcuotas','numerocuotas','plazo','ncuotas']));
+    if(!(monto>0)){skip++;return}
+    let cl=o.__cid;const cv=mPick(o,['client','cliente','clienteid','clientid','idcliente','cliente_id','deudor','nombrecliente']);
+    if(cl===undefined&&cv!==undefined){const k=String(cv);cl=idMap.get(k)||idMap.get(mNorm(k));
+      if(!cl){const c=addClient({nombre:k},C.length+i);if(c)cl=c.id}}
+    if(!cl||!C.some(c=>c.id===cl)){skip++;return}
+    const l=Object.assign({},o);delete l.__cid;MIGK.pays.forEach(k=>{Object.keys(l).forEach(x=>{if(mNorm(x)===mNorm(k)&&Array.isArray(l[x]))delete l[x]})});
+    const oid=mPick(o,['id','_id','uid']);l.id=oid!==undefined?String(oid):'l'+mHash(cl+'|'+monto+'|'+i);
+    if(oid!==undefined)idMap.set('L'+oid,l.id);
+    l.client=cl;l.monto=monto;
+    const tasa=mNum(mPick(o,['tasa','interes','porcentaje','rate','tasainteres']));l.tasa=isFinite(tasa)?tasa:0;
+    l.metodo=mMetodo(mPick(o,['metodo','tipo','tipointeres','modalidad'])||l.metodo);
+    l.n=n>0?Math.round(n):1;
+    l.freq=mFreq(mPick(o,['freq','frecuencia','periodicidad','periodo']));
+    l.fecha=mDate(mPick(o,['fecha','date','fechaprestamo','inicio','fechainicio','creado']))||today();
+    const mora=mNum(mPick(o,['mora','interesmora','tasamora']));l.mora=isFinite(mora)?mora:0;
+    const obs=mPick(o,['obs','observaciones','observacion','nota','notas']);l.obs=obs!==undefined?String(obs):(o.obs||'');
+    l.msg=l.msg||'';
+    let code=mPick(o,['code','codigo']);code=code?String(code):'';if(!code||codes.has(code))code=nextCode();codes.add(code);l.code=code;
+    L.push(l);
+    const np=mPick(o,MIGK.pays);if(Array.isArray(np)&&!lists.pays)np.forEach(p=>{if(p&&typeof p==='object')(lists._np=lists._np||[]).push(Object.assign({__lid:l.id},p))})});
+  const rawP=(lists.pays||lists._np||[]).filter(x=>x&&typeof x==='object');
+  const lids=new Set(L.map(l=>l.id));
+  rawP.forEach((o,i)=>{
+    const amt=mNum(mPick(o,['amt','monto','valor','abono','amount','pago','importe']));
+    let lp=o.__lid;if(lp===undefined){const v=mPick(o,['loan','prestamo','loanid','idprestamo','prestamoid','credito']);lp=v!==undefined?(idMap.get('L'+v)||String(v)):undefined}
+    if(!(amt>0)||!lp||!lids.has(lp)){skip++;return}
+    const p=Object.assign({},o);delete p.__lid;
+    const oid=mPick(o,['id','_id','uid']);p.id=oid!==undefined?String(oid):'p'+mHash(lp+'|'+amt+'|'+i);
+    p.loan=lp;p.amt=amt;p.date=mDate(mPick(o,['date','fecha','fechapago']))||today();p.nota=String(mPick(o,['nota','notas','observaciones'])||p.nota||'');
+    P.push(p)});
+  (lists.cap||[]).filter(x=>x&&typeof x==='object').forEach((o,i)=>{
+    const amt=mNum(mPick(o,['amt','monto','valor','amount']));if(!(amt>0)){skip++;return}
+    const tp=mNorm(mPick(o,['tipo','type','movimiento'])||'aporte');
+    const c=Object.assign({},o);const oid=mPick(o,['id','_id']);c.id=oid!==undefined?String(oid):'k'+mHash(amt+'|'+i);
+    c.tipo=/retiro|salida|egreso|withdraw/.test(tp)?'retiro':'aporte';c.amt=amt;c.date=mDate(mPick(o,['date','fecha']))||today();c.nota=String(mPick(o,['nota','notas'])||'');K.push(c)});
+  if(!C.length&&!L.length)throw new Error('SINDATOS');
+  const d=native?Object.assign({},raw,{clients:C,loans:L,pays:P,cap:K}):{clients:C,loans:L,pays:P,cap:K,v:VER,__conv:true};
+  d.__skip=skip;return d}
+function importBackup(f){
+  const r=new FileReader();
+  r.onerror=()=>alert('No se pudo leer el archivo. Intenta de nuevo o cámbialo de carpeta (por ejemplo, a Descargas).');
+  r.onload=()=>{let d;
+    try{d=parseImport(r.result,f.name)}catch(x){const m=String(x&&x.message||x);
+      alert(m==='XLSX'?'Este archivo es una hoja de Excel (.xlsx). Ábrelo en Excel y guárdalo como CSV (separado por comas) o usa el respaldo .json de la versión anterior.':m==='VACIO'?'El archivo está vacío.':m==='SINDATOS'?'Se leyó el archivo, pero no se encontraron clientes ni préstamos. Revisa que sea la exportación de tus clientes.':'No se reconoció el formato del archivo. Sirve el respaldo .json de la app (o de una versión anterior) o una lista de clientes en .csv.');return}
+    const dg=$('#rc');document.body.classList.remove('rcp');dg.onclose=null;
+    const conv=d.__conv,skip=d.__skip||0;
+    dg.innerHTML='<h2>Importar respaldo</h2><p>El archivo trae <b>'+d.clients.length+'</b> clientes, <b>'+d.loans.length+'</b> préstamos y <b>'+d.pays.length+'</b> pagos.</p>'+(conv?'<p class="note">Es una exportación de una versión anterior: la app la convirtió automáticamente al formato actual.'+(skip?' Se omitieron <b>'+skip+'</b> registros incompletos (sin nombre, monto o cliente).':'')+'</p>':'')+'<div class="cbt" style="position:static"><button class="btn" id="imf">Fusionar con lo actual</button>'+(conv&&!d.loans.length?'':'<button class="btn ghost" id="imr">Reemplazar todo</button>')+'<button class="btn ghost" id="imc">Cancelar</button></div><p class="note"><b>Fusionar</b> agrega lo que falta y no borra ni cambia nada de lo que ya tienes. <b>Reemplazar</b> deja la app con los datos del archivo'+(conv?' (conservando tus ajustes y tu perfil)':' exactamente como el respaldo')+'. En ambos casos se guarda antes una copia interna de tus datos actuales.</p>';
+    if(!dg.open)dg.showModal();
+    $('#imc').onclick=()=>dg.close();
+    const imr=$('#imr');if(imr)imr.onclick=()=>{mkCopy('Antes de importar');if(conv){S=migrate(Object.assign({},S,{clients:d.clients,loans:d.loans,pays:d.pays,cap:d.cap,nextNo:d.pays.length}))}else{delete d.__skip;S=migrate(d)}save();applyTheme();dg.close();render();alert('Respaldo importado: '+S.clients.length+' clientes, '+S.loans.length+' préstamos, '+S.pays.length+' pagos.')};
+    $('#imf').onclick=()=>{mkCopy('Antes de fusionar');if(!conv){delete d.__skip;d=migrate(d)}
+      const same=(a,b)=>(a.doc&&b.doc&&String(a.doc).trim()===String(b.doc).trim())||(mNorm(a.nombre)===mNorm(b.nombre)&&String(a.tel||'').replace(/\D/g,'')===String(b.tel||'').replace(/\D/g,''));
+      const cmap=new Map();let nc=0;const ids=new Set(S.clients.map(x=>x.id));
+      d.clients.forEach(c=>{if(!c||!c.id)return;const ex=S.clients.find(x=>x.id===c.id)||S.clients.find(x=>same(x,c));if(ex){cmap.set(c.id,ex.id);return}S.clients.push(c);ids.add(c.id);cmap.set(c.id,c.id);nc++});
+      let nl=0;const codes=new Set(S.loans.map(l=>l.code));
+      d.loans.forEach(l=>{if(!l||!l.id||S.loans.some(x=>x.id===l.id))return;l.client=cmap.get(l.client)||l.client;if(!S.clients.some(c=>c.id===l.client))return;if(!l.code||codes.has(l.code))l.code=newCode();codes.add(l.code);S.loans.push(l);nl++});
+      const add=(A,B)=>{const ids=new Set(A.map(x=>x.id));let n=0;B.forEach(x=>{if(x&&x.id&&!ids.has(x.id)){A.push(x);ids.add(x.id);n++}});return n};
+      const lid=new Set(S.loans.map(l=>l.id));const np=add(S.pays,d.pays.filter(p=>p&&lid.has(p.loan)));const ncp=add(S.cap,d.cap||[]);
+      S.nextNo=Math.max(S.nextNo||0,d.nextNo||0,S.pays.length);save();dg.close();render();alert('Fusión lista. Se agregaron '+nc+' clientes, '+nl+' préstamos, '+np+' pagos y '+ncp+' movimientos de capital.')}};
+  r.readAsArrayBuffer(f)}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='bk'){exportBackup();if(tab==='reportes')reportes()}
   else if(a==='im')$('#fi').click();
