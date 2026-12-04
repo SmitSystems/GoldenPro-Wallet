@@ -224,6 +224,21 @@ nav#nav button.on{box-shadow:inset 0 3px 6px rgba(0,0,0,.22),inset 0 0 0 1px col
 .pn input,.pn select,.pn textarea{box-shadow:inset 0 2px 4px rgba(16,24,40,.09),inset 0 0 0 1px rgba(16,24,40,.03)}
 :root[data-mode=dark] .pn input,:root[data-mode=dark] .pn select,:root[data-mode=dark] .pn textarea{box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
 @media(prefers-reduced-motion:reduce){.pn .card.stat:hover{transform:none}}
+
+/* v3.32 · Buscador de clientes (nombre, teléfono o cédula) */
+.cpw{display:flex;flex-direction:column;gap:7px}.cpl{font-size:.85rem;color:var(--mut)}
+.cpq{position:relative}.cpq svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
+.cpq input{padding:11px 12px 11px 40px;min-height:46px;border-radius:12px;font-size:1rem}
+.cpq input:focus{outline:2px solid color-mix(in srgb,var(--acc) 45%,transparent);border-color:var(--acc)}
+.cpr{max-height:236px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);overscroll-behavior:contain}
+.cpi{display:flex;align-items:center;gap:11px;padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--line)}.cpi:last-child{border-bottom:0}
+.cpi:hover,.cpi.act{background:color-mix(in srgb,var(--acc) 11%,var(--card))}
+.cpc{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--mut);box-sizing:border-box}
+.cpc.on{border-color:var(--acc);background:radial-gradient(circle,var(--acc) 0 44%,transparent 50%)}
+.cpt{display:flex;flex-direction:column;min-width:0;line-height:1.25}.cpt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpt small{color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cps{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1.5px solid var(--acc);border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.cpx{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:.85rem;cursor:pointer}
+.cpn{color:var(--mut);font-size:.8rem}.cpe{padding:16px;text-align:center;color:var(--mut)}
 </style>
 <link rel="manifest" href="manifest.webmanifest?v=16">
 <link rel="icon" id="fav" type="image/png" sizes="48x48" href="icon-48.png?v=16">
@@ -251,7 +266,7 @@ const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const DAYS={d:1,s:7,q:15,m:30},FN={d:'Diaria',s:'Semanal',q:'Quincenal',m:'Mensual'};
-const APPV='3.29',VER=4,MIG={3:r=>{let n=0;r.loans.forEach(l=>{if(!l.code)l.code='P-'+String(++n).padStart(3,'0')})}};/* migraciones futuras: MIG[n]=s=>{...} convierte datos de la versión n a n+1 sin perder nada */
+const APPV='3.32',VER=4,MIG={3:r=>{let n=0;r.loans.forEach(l=>{if(!l.code)l.code='P-'+String(++n).padStart(3,'0')})}};/* migraciones futuras: MIG[n]=s=>{...} convierte datos de la versión n a n+1 sin perder nada */
 function migrate(r){r=r||{};r.clients=r.clients||[];r.loans=r.loans||[];r.pays=r.pays||[];r.cap=r.cap||[];r.cfg=Object.assign({theme:'auto',accent:'verde',bg:'liso',bs:'opalo',bi:'sutil',notif:false},r.cfg||{});let v=r.v||1;while(v<VER){(MIG[v]||(()=>{}))(r);v++}r.v=VER;return r}
 let S=migrate();
 const newCode=()=>'P-'+String(Math.max(0,...S.loans.map(l=>+String(l.code||'').replace(/\D/g,'')||0))+1).padStart(3,'0');
@@ -364,6 +379,7 @@ function loanLines(cid,curId,cur){return sortLoans(S.loans.filter(l=>l.client===
   else{const s=sched(l),nx=s.rows.find(r=>r.paid<r.tot-.5);done=s.st==='pagado';late=s.st==='mora';saldo=s.saldo;next=nx?nx.date:''}
   return{l,code:l.code||'',cur:l.id===curId,done,late,saldo,next,lbl:done?'Finalizado ✓':late?'En mora':'Vigente'}})}
 const loanTxt=a=>a.map(x=>'• '+x.code+' · '+x.lbl+(x.done?'':' · saldo '+fmt(x.saldo)+(x.next?' · próximo '+fdate(x.next):''))).join('\n');
+const vigentes=a=>a.filter(x=>!x.done);/* v3.30: los avisos y recibos solo muestran préstamos vigentes */
 const loanRows=a=>a.map(x=>[x.code,x.lbl,x.done?'Pagado':'Saldo '+fmt(x.saldo),x.done?'ok':x.late?'bad':'acc',x.cur]);
 function eRow(e){
   const tg=ESTAG[e.st],ok=e.st!=='mora',opp=e.st!=='mora',ofc=S.clients.find(x=>x.id===e.cid)||{};
@@ -383,9 +399,9 @@ function estadoRecibo(cid){
   const rows=[['Cliente',c.nombre],['Documento',c.doc],['Préstamo'+(e.cods.includes(',')?'s':''),e.cods],['Cuotas pagadas',e.pag+' de '+e.n],['Cuotas pendientes',String(e.pen)],['Total pagado',fmt(e.paid)]];
   if(!fin&&e.nx)rows.push(['Próximo pago',fdate(e.nx.r.date)+' · '+fmt(Math.round(e.nx.v))]);
   const sp={kicker:fin?'Paz y salvo':'Estado de cuenta',title:fin?'¡Paz y salvo!':'¡Está al día!',amtLabel:'Saldo pendiente',amount:fmt(e.saldo),sub:'Hola '+(c.nombre||'')+', '+(fin?'su deuda está saldada.':'sus pagos están al día.'),rows:rows.filter(x=>x[1]),prog:{pag:e.pag,n:e.n,pen:e.pen},foot:fin?'Deuda saldada. ¡Gracias por cumplir!':'Gracias por cumplir con sus pagos.',ref:(S.biz||'Préstamos y Cobros')+' · '+fdate(today())};
-  const ll=loanLines(cid,null,null),multi=ll.length>1;if(multi)sp.loans=loanRows(ll);
+  const ll=vigentes(loanLines(cid,null,null)),multi=ll.length>1;if(multi)sp.loans=loanRows(ll);
   let wt=(S.biz?S.biz+'\n':'')+(fin?'Paz y salvo ✅':'Estado de cuenta ✅')+'\nFecha: '+today()+'\nCliente: '+(c.nombre||'')+(e.cods?'\nPréstamo: '+e.cods:'')+'\nCuotas pagadas: '+e.pag+' de '+e.n+'\nCuotas pendientes: '+e.pen+'\nSaldo pendiente: '+fmt(e.saldo)+(!fin&&e.nx?'\nPróximo pago: '+e.nx.r.date+' · '+fmt(Math.round(e.nx.v)):'')+'\n'+(fin?'Deuda saldada. ¡Gracias por cumplir!':'Está al día. ¡Gracias por su puntualidad!');
-  if(multi)wt+='\n\nEstado de sus préstamos:\n'+loanTxt(ll);
+  if(multi)wt+='\n\nSus préstamos vigentes:\n'+loanTxt(ll);
   cardDialog({title:fin?'Paz y salvo':'Estado de cuenta',name:(fin?'paz-y-salvo-':'estado-cuenta-')+(e.cods||'cliente').replace(/[^\w-]+/g,'-'),wa:waText(cid,wt),make:()=>cardImage(sp)})
 }
 function oppHtml(){
@@ -607,11 +623,39 @@ function drawC(){
   bindOpen();
 }
 
+/* v3.32 · Buscador de clientes: escribe nombre, teléfono o cédula y aparece al instante */
+const nrm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const cpInfo=c=>[c.doc?'C.C. '+c.doc:'',c.tel||''].filter(Boolean).join(' · ')||'Sin documento ni teléfono';
+function cpHtml(sel){return`<div class="cpw full" id="cpk"><span class="cpl">Cliente</span><input type="hidden" name="client" value="${esc(sel||'')}"><div class="cps" id="cps" style="display:none"></div><div id="cpb"><div class="cpq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="cpq" placeholder="Buscar por nombre, teléfono o cédula" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar cliente"></div><div class="cpr" id="cpr" role="listbox" style="margin-top:7px"></div><small class="cpn" id="cpn"></small></div></div>`}
+function cpBind(scope){
+  const root=scope&&scope.querySelector('#cpk');if(!root)return;const $=x=>root.querySelector(x),hid=root.querySelector('input[type=hidden]'),q=$('#cpq'),lst=$('#cpr'),cn=$('#cpn'),chip=$('#cps'),box=$('#cpb');let act=0,cur=[];
+  const sorted=()=>S.clients.slice().sort((a,b)=>nrm(a.nombre).localeCompare(nrm(b.nombre)));
+  const ok=(c,qs)=>{const tk=nrm(qs).split(/\s+/).filter(Boolean);if(!tk.length)return true;const hay=nrm(c.nombre+' '+(c.doc||'')+' '+(c.tel||'')),dg=String((c.doc||'')+(c.tel||'')).replace(/\D/g,'');
+    return tk.every(t=>hay.includes(t)||(/^[\d.\-+()]+$/.test(t)&&t.replace(/\D/g,'')&&dg.includes(t.replace(/\D/g,''))))};
+  const show=()=>{const id=hid.value,c=S.clients.find(x=>x.id===id);
+    if(c){chip.style.display='flex';box.style.display='none';chip.innerHTML='<span class="cpc on"></span><span class="cpt"><b>'+esc(c.nombre)+'</b><small>'+esc(cpInfo(c))+'</small></span><button type="button" class="cpx" id="cpx">Cambiar</button>';
+      $('#cpx').onclick=()=>{hid.value='';fire();show();q.focus()}}
+    else{chip.style.display='none';box.style.display='';draw()}};
+  const fire=()=>hid.dispatchEvent(new Event('change',{bubbles:true}));
+  const pick=id=>{hid.value=id;fire();show()};
+  const draw=()=>{const all=sorted(),m=all.filter(c=>ok(c,q.value));cur=m.slice(0,40);if(act>=cur.length)act=0;
+    lst.style.display=cur.length?'':'none';
+    lst.innerHTML=cur.map((c,i)=>'<div class="cpi'+(i===act?' act':'')+'" role="option" data-id="'+c.id+'"><span class="cpc"></span><span class="cpt"><b>'+esc(c.nombre)+'</b><small>'+esc(cpInfo(c))+'</small></span></div>').join('');
+    cn.textContent=!all.length?'Aún no hay clientes.':!m.length?'':(q.value.trim()?m.length+' de '+all.length+' cliente'+(all.length>1?'s':'')+(m.length>40?' · mostrando 40, escribe más para afinar':''):all.length+' cliente'+(all.length>1?'s':'')+' · escribe para filtrar');
+    if(!m.length&&all.length){lst.style.display='';lst.innerHTML='<div class="cpe">Ningún cliente coincide con «'+esc(q.value.trim())+'».</div>'}
+    lst.querySelectorAll('.cpi').forEach(el=>el.onclick=()=>pick(el.dataset.id))};
+  q.oninput=e=>{e.stopPropagation();act=0;draw();lst.scrollTop=0};
+  q.onkeydown=e=>{const n=cur.length;
+    if(e.key==='ArrowDown'&&n){e.preventDefault();act=(act+1)%n}else if(e.key==='ArrowUp'&&n){e.preventDefault();act=(act-1+n)%n}
+    else if(e.key==='Enter'){e.preventDefault();if(n)pick(cur[act].id);return}else if(e.key==='Escape'){q.value='';act=0}else return;
+    draw();const a=lst.querySelector('.act');if(a)a.scrollIntoView({block:'nearest'})};
+  show()}
+
 function prestamos(){
   if(selC&&!S.clients.some(c=>c.id===selC))selC='';
   const opts='<option value="">— Selecciona un cliente —</option>'+S.clients.map(c=>`<option value="${c.id}" ${c.id===selC?'selected':''}>${esc(c.nombre)}${c.doc?' · '+esc(c.doc):''}</option>`).join('');
   $('#v').innerHTML=`<div class="card"><h2>Nuevo préstamo</h2>${S.clients.length?`<form id="fl">
-  <label>Cliente<select name="client" required>${opts}</select></label>
+  ${cpHtml(selC)}
   <label>Monto prestado ($)<input name="monto" type="number" min="1" step="any" required></label>
   <label class="pct"><span>Porcentaje de interés (% por mes)</span><input name="tasa" type="number" min="0" step="0.01" value="10" required></label>
   <label>Tipo de interés<select name="metodo"><option value="simple">Simple sobre el capital</option><option value="saldo">Sobre saldo (cuota fija)</option></select></label>
@@ -630,6 +674,7 @@ function prestamos(){
   $('#ql').oninput=ev=>{q.l=ev.target.value;drawL()};
   $('#sl').onchange=ev=>{q.st=ev.target.value;drawL()};
   const f=$('#fl');if(!f)return;
+  cpBind(f);
   const pv=()=>{const p=Object.fromEntries(new FormData(f)),r=calc(p);
     $('#pv').innerHTML=r.length?`Cuota: <b>${fmt(r[0].tot)}</b> · Interés total: <b>${fmt(r.reduce((a,x)=>a+x.int,0))}</b> · Total a pagar: <b>${fmt(r.reduce((a,x)=>a+x.tot,0))}</b> · Último pago: ${r[r.length-1].date}${S.cap.length?' · Disponible en caja: <b>'+fmt(capStats().caja)+'</b>':''}`:'Completa monto y cuotas para ver el cálculo.'};
   const cn=()=>{const cid=f.client.value,b=$('#ln'),ls=sortLoans(S.loans.filter(l=>l.client===cid));if(!cid||!ls.length){b.hidden=true;b.innerHTML='';return}
@@ -656,7 +701,7 @@ function openLoan(id){
   <h2 style="margin-top:14px">Pagar</h2>
   ${s.nd>0?`<p class="note">↻ Las fechas de las cuotas pendientes se corrieron ${s.nd} período${s.nd>1?'s':''} por pagos de solo intereses (${fmt(s.extra)} en total).</p>`:''}${payCard(l,s)}
   <details class="oth"><summary>Otro valor o abono (manual)</summary><form id="fp"><label>Valor ($)<input name="amt" type="number" min="1" step="any" required></label><label>Fecha<input name="date" type="date" value="${today()}" required></label><label class="full">Nota (opcional)<input name="nota"></label><div class="full"><button class="btn">Guardar pago</button></div></form></details>
-  <div style="margin-top:12px"><button type="button" class="btn ghost" id="cl">Cerrar</button> <button type="button" class="btn ghost" id="dl">Eliminar préstamo</button></div>
+  <div style="margin-top:12px"><button type="button" class="btn ghost" id="cl">Cerrar</button> <button type="button" class="btn ghost" id="ed">✏️ Editar préstamo</button> <button type="button" class="btn ghost" id="dl">Eliminar préstamo</button></div>
   <h2 style="margin-top:14px">Pagos registrados</h2>${S.pays.filter(p=>p.loan===id).map(p=>`<div class="row"><div>${p.tipo==='int'?'<span class="tag activo">↻ Intereses</span>':'<span class="tag pagado">✓ Pagó</span>'} ${p.date} · <b style="color:var(--ok)">${fmt(p.amt)}</b>${p.nota?'<small>'+esc(p.nota)+'</small>':''}</div><span><a class="lk" data-rc="${p.id}">Recibo</a> · <a class="lk" data-pe="${p.id}">Editar</a> · <a class="lk" data-pd="${p.id}">Eliminar</a></span></div>`).join('')||'<p class="empty">Ninguno todavía.</p>'}`;
   if(!d.open)d.showModal();bindOpen();
   d.querySelectorAll('[data-rc]').forEach(a=>a.onclick=()=>receipt(a.dataset.rc));
@@ -665,6 +710,7 @@ function openLoan(id){
   $('#lob').onchange=e=>{l.obs=e.target.value;save()};
   $('#lmsg').onchange=e=>{l.msg=e.target.value;save();openLoan(id)};
   $('#cl').onclick=()=>{d.close();render()};
+  $('#ed').onclick=()=>editLoan(id);
   $('#dl').onclick=()=>{if(confirm('¿Eliminar este préstamo y sus pagos?')){S.loans=S.loans.filter(x=>x.id!==id);S.pays=S.pays.filter(p=>p.loan!==id);save();d.close();render()}};
   const pay=(a,t)=>{if(Date.now()-LASTPAY<1500)return;LASTPAY=Date.now();const p=t==='int'?payNow(id,a,'Abono a intereses','','int'):payNow(id,a);if(p){openLoan(id);render();receipt(p.id,true)}};
   const pn=$('#pn'),pa=$('#pa');if(pn)pn.onclick=()=>pay(+pn.dataset.a);if(pa)pa.onclick=()=>{if(confirm('¿Registrar el pago del saldo total de '+fmt(+pa.dataset.a)+'?'))pay(+pa.dataset.a)};
@@ -675,6 +721,44 @@ function openLoan(id){
   d.querySelectorAll('[data-pr]').forEach(bt=>bt.onclick=()=>{const k=+bt.dataset.pr,need=s.rows.filter(r=>r.k<=k&&r.paid<r.tot-.5),amt=Math.round(need.reduce((a,r)=>a+r.tot-r.paid,0));if(!(amt>0))return;const m=need.length>1?'Para saldar la cuota '+k+' también se pagan las anteriores pendientes ('+need.map(r=>r.k).join(', ')+'). Total: '+fmt(amt)+'. ¿Registrar el pago?':'¿Registrar el pago de la cuota '+k+' por '+fmt(amt)+'?';if(confirm(m))pay(amt)});
   $('#apv').onclick=()=>approval(id);
   $('#fp').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),p=payNow(id,+f.amt,f.nota,f.date);if(p){openLoan(id);render();receipt(p.id,true)}};
+}
+
+/* v3.30 · Editar préstamo: corrige un valor mal digitado sin perder pagos, código ni historial */
+function editLoan(id){
+  const l=S.loans.find(x=>x.id===id);if(!l)return;const d=$('#dlg'),np=S.pays.filter(p=>p.loan===id).length;
+  const opts=S.clients.map(c=>`<option value="${c.id}" ${c.id===l.client?'selected':''}>${esc(c.nombre)}${c.doc?' · '+esc(c.doc):''}</option>`).join('');
+  d.innerHTML=`<h2>Editar préstamo ${esc(l.code||'')}</h2>
+  <p class="note">Corrige lo que se digitó mal. El código, los pagos registrados y los recibos se conservan; las cuotas, fechas y saldo se recalculan con los valores nuevos.${np?' Este préstamo tiene <b>'+np+' pago'+(np>1?'s':'')+' registrado'+(np>1?'s':'')+'</b>.':''}</p>
+  <form id="fe">
+  ${cpHtml(l.client)}
+  <label>Monto prestado ($)<input name="monto" type="number" min="1" step="any" value="${esc(l.monto)}" required></label>
+  <label class="pct"><span>Porcentaje de interés (% por mes)</span><input name="tasa" type="number" min="0" step="0.01" value="${esc(l.tasa)}" required></label>
+  <label>Tipo de interés<select name="metodo"><option value="simple" ${l.metodo==='simple'?'selected':''}>Simple sobre el capital</option><option value="saldo" ${l.metodo!=='simple'?'selected':''}>Sobre saldo (cuota fija)</option></select></label>
+  <label>Número de cuotas<input name="n" type="number" min="1" step="1" value="${esc(l.n)}" required></label>
+  <label>Frecuencia de pago<select name="freq">${Object.entries(FN).map(([k,v])=>`<option value="${k}" ${k===l.freq?'selected':''}>${v}</option>`).join('')}</select></label>
+  <label>Fecha del préstamo<input name="fecha" type="date" value="${esc(l.fecha)}" required></label>
+  <label>Interés por mora (% por mes)<input name="mora" type="number" min="0" step="0.01" value="${esc(l.mora||0)}"></label>
+  <label class="full">Observaciones<textarea name="obs" rows="2">${esc(l.obs)}</textarea></label>
+  <label class="full">Mensaje opcional para el cliente<textarea name="msg" rows="2">${esc(l.msg)}</textarea></label>
+  <div class="full prev" id="pve"></div>
+  <div class="full"><button class="btn">Guardar cambios</button> <button type="button" class="btn ghost" id="ecn">Cancelar</button></div></form>`;
+  if(!d.open)d.showModal();
+  const f=$('#fe');cpBind(f);const pv=()=>{const p=Object.fromEntries(new FormData(f)),r=calc(p);
+    $('#pve').innerHTML=r.length?`Cuota: <b>${fmt(r[0].tot)}</b> · Interés total: <b>${fmt(r.reduce((a,x)=>a+x.int,0))}</b> · Total a pagar: <b>${fmt(r.reduce((a,x)=>a+x.tot,0))}</b> · Último pago: ${r[r.length-1].date}`:'Completa monto y cuotas para ver el cálculo.'};
+  f.oninput=pv;f.onchange=pv;pv();
+  $('#ecn').onclick=()=>openLoan(id);
+  f.onsubmit=e=>{e.preventDefault();const p=Object.fromEntries(new FormData(f));
+    if(!S.clients.some(c=>c.id===p.client)){alert('Selecciona el cliente.');return}
+    if(!(+p.monto>0)||!(+p.n>=1)){alert('Revisa el monto y el número de cuotas.');return}
+    const ch=[],cmp=(k,t)=>{if(String(l[k]==null?'':l[k])!==String(p[k]==null?'':p[k]))ch.push(t)};
+    cmp('client','Cliente');cmp('monto','Monto');cmp('tasa','Interés');cmp('metodo','Tipo de interés');cmp('n','Cuotas');cmp('freq','Frecuencia');cmp('fecha','Fecha');cmp('mora','Mora');
+    const pagado=S.pays.filter(x=>x.loan===id&&x.tipo!=='int').reduce((a,x)=>a+x.amt,0),nt=calc(p).reduce((a,r)=>a+r.tot,0);
+    if(!ch.length&&String(l.obs||'')===String(p.obs||'')&&String(l.msg||'')===String(p.msg||'')){openLoan(id);return}
+    let m='¿Guardar los cambios del préstamo '+(l.code||'')+'?'+(ch.length?'\n\nSe modifica: '+ch.join(', ')+'.\nLos pagos registrados se conservan y las cuotas se recalculan.':'');
+    if(pagado>nt+.5)m+='\n\n⚠ Lo ya pagado ('+fmt(pagado)+') supera el nuevo total a pagar ('+fmt(nt)+').';
+    if(!confirm(m))return;
+    Object.assign(l,{client:p.client,monto:p.monto,tasa:p.tasa,metodo:p.metodo,n:p.n,freq:p.freq,fecha:p.fecha,mora:p.mora,obs:p.obs,msg:p.msg});
+    save();openLoan(id);render()}
 }
 
 /* ===== v3.7: aprobación del préstamo, pago en un toque, comprobantes en imagen y avisos de actualización ===== */
@@ -771,7 +855,7 @@ function payCtx(l,p){const ant=S.pays.filter(x=>x.loan===l.id),sl=ant.slice(0,an
 function receipt(pid,fresh){
   const p=S.pays.find(x=>x.id===pid);if(!p)return;const l=S.loans.find(x=>x.id===p.loan);if(!l)return;const c=S.clients.find(x=>x.id===l.client)||{};
   const cx=payCtx(l,p),upto=cx.upto,isI=p.tipo==='int',pr=prog(l,upto,cx.nd),pb=prog(l,Math.max(0,upto-(isI?0:p.amt)),cx.nd-(isI?1:0)),n=pr.n,done=n>0&&pr.pag>=n,num=String(p.no||S.pays.indexOf(p)+1).padStart(5,'0');
-  const ll=loanLines(l.client,l.id,{done:!isI&&done,saldo:pr.saldo,next:pr.next?pr.next.date:''}),multi=ll.length>1,act=ll.filter(x=>!x.done&&!x.cur);
+  const ll=loanLines(l.client,l.id,{done:!isI&&done,saldo:pr.saldo,next:pr.next?pr.next.date:''}),vg=vigentes(ll),multi=vg.length>1||(vg.length===1&&!vg[0].cur),act=ll.filter(x=>!x.done&&!x.cur);
   let sp,wt;
   if(isI){
     const nf=pr.next?fdate(pr.next.date):'',of=pb.next?fdate(pb.next.date):'',k=pr.pag+1,okd=pr.next&&pr.next.date>=today();
@@ -786,13 +870,14 @@ function receipt(pid,fresh){
     sp={kicker:'Comprobante de pago',title:done?'¡Préstamo pagado!':'¡Pago exitoso!',amtLabel:'Valor pagado',amount:fmt(p.amt),sub:fdate(p.date)+(p.ts?' · '+ftime(p.ts):''),rows:rows.filter(x=>x[1]),prog:{pag:pr.pag,n,pen:pr.pen},foot:done?(multi&&act.length?'El préstamo '+(l.code||'')+' quedó finalizado ✓. Siguen vigentes: '+act.map(x=>x.code).join(', ')+'.':'Deuda saldada. ¡Gracias por cumplir!'):(p.nota?'Nota: '+p.nota:'Gracias por su pago.'),ref:'Recibo N.º '+num};
     wt=(S.biz?S.biz+'\n':'')+'Recibo de pago N.º '+num+'\nFecha: '+p.date+'\nCliente: '+(c.nombre||'')+'\nValor recibido: '+fmt(p.amt)+'\nCuotas pagadas: '+pr.pag+' de '+n+'\nCuotas pendientes: '+pr.pen+'\nSaldo pendiente: '+fmt(pr.saldo)+'\nGracias por su pago.';
   }
-  if(multi){sp.loans=loanRows(ll);wt+='\n\nEstado de sus préstamos:\n'+loanTxt(ll)+(!isI&&done?'\n\n✅ El préstamo '+(l.code||'')+' quedó FINALIZADO.'+(act.length?' Siguen vigentes: '+act.map(x=>x.code).join(', ')+'.':' No tiene más préstamos vigentes.'):'')}
+  if(multi){sp.loans=loanRows(vg);wt+='\n\nSus préstamos vigentes:\n'+loanTxt(vg)}
+  if(ll.length>1){wt+=(!isI&&done?'\n\n✅ El préstamo '+(l.code||'')+' quedó FINALIZADO.'+(act.length?' Siguen vigentes: '+act.map(x=>x.code).join(', ')+'.':' No tiene más préstamos vigentes.'):'')}
   cardDialog({title:isI?'Recibo de abono a intereses':'Recibo de pago',name:'recibo-'+num,wa:waText(l.client,wt),make:()=>cardImage(sp),
     more:'<button class="btn ghost" id="cpr">Recibo para imprimir</button>'+(fresh?'<button class="btn ghost" id="cud">Deshacer pago</button>':''),
     bind:()=>{$('#cpr').onclick=()=>receiptPrint(pid);const u=$('#cud');if(u)u.onclick=()=>{if(!confirm('¿Deshacer este pago?'))return;S.pays=S.pays.filter(x=>x.id!==pid);save();LASTPAY=0;$('#rc').close();if($('#dlg').open)openLoan(l.id);render()}}});
 }
 /* Novedades (se muestran una vez por versión) */
-const NEWS=['Avisos con Firebase y sonido: elige tu sonido de aviso en Ajustes > «Sonido de aviso» (7 sonidos, volumen o un archivo tuyo). Sigue GUIA-FIREBASE.md para configurarlo.','Nuevo icono en 3D ultra realista: más volumen, borde biselado con luz, brillo de cristal y sombra, para que se vea como un botón de verdad. Si ya tenías la app instalada, desinstálala y vuelve a instalarla para ver el icono nuevo.','Sonido de aviso: en Ajustes > «Sonido de aviso» elige el sonido de identificación (campana, moneda, doble tono, alarma suave o un archivo tuyo) y el volumen; suena cuando llega un aviso con la app abierta. Con la app cerrada suena el sonido del sistema, que se cambia desde los ajustes del celular (mira GUIA-FIREBASE.md, parte 11).','Más volumen 3D: botones, menú y tarjetas del Panel y de Capital con relieve más marcado, borde inferior y campos hundidos, con los mismos colores.','Avisos con Firebase (gratis): en Ajustes > «Avisos con Firebase» recibe los avisos de cobro push aunque la app esté cerrada. Sigue GUIA-FIREBASE.md para configurarlo.','Nuevo icono «Esmeralda neón» en la app, el escritorio, el menú y los recibos.','Avisos gratis en todos tus dispositivos: en Ajustes > «Avisos en todos tus dispositivos» crea tu código privado, instala la app gratuita ntfy y recibe el aviso de cobro aunque la app esté cerrada.','Las tarjetas del Panel tienen ahora el mismo volumen y luminosidad que los botones: relieve 3D, borde con destello de color y brillo suave, con el estilo e intensidad que elijas en Ajustes > Apariencia.','Nuevo icono de la app: completo (sin recortes), en alto relieve dorado sobre cristal negro, con versiones para escritorio, Android (adaptable y monocromo) e iPhone. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Todos los botones de la app tienen relieve y volumen 3D, y se hunden al tocarlos.','Todos los botones tienen ahora relieve y volumen 3D: menú de navegación, chips de préstamos, selector de color, botón de tema, perfil, cerrar y «Otro valor o abono». Se hunden al tocarlos y respetan el estilo e intensidad que elijas en Ajustes > Apariencia.','Botones con más volumen y destello de color sutil en los bordes. En Ajustes > Apariencia puedes elegir entre 8 estilos (Ópalo, Aurora, Oro champán, Zafiro, Cuarzo rosa, Ámbar, Plata y Sin color) y la intensidad (sutil, media o apagada).','Los botones de llamada y de WhatsApp tienen el mismo relieve; el de llamada abre directamente la app de teléfono del dispositivo.','Nuevo icono dorado «Cristal negro» para la app y el programa. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Varios préstamos por cliente: cada uno es independiente (cuotas, pagos y saldo propios). El formulario te avisa cuando el cliente ya tiene otros y puedes saltar de uno a otro desde el cliente o desde el préstamo.','El recibo por WhatsApp (imagen y texto) muestra el estado de todos los préstamos del cliente y, cuando termina de pagar uno, avisa que quedó finalizado y cuáles siguen vigentes.','Botón de llamada junto a cada cliente, préstamo y aviso: abre la app de llamadas del dispositivo.','Botones con relieve y destello sutil, con 6 gamas de color para elegir en Ajustes.','Perfil con nombre y foto, con encuadre circular; aparece en el menú y en los recibos.','Nuevo diseño tipo dashboard: menú lateral con iconos en el computador y barra inferior en el celular; tema claro con fondo blanco y tema oscuro casi negro. Tus datos no cambian.','Nuevo botón «Pagar solo intereses»: si el cliente no puede pagar la cuota completa, abona solo el interés; la cuota se aplaza un período, no queda en mora y el capital no cambia. Genera su recibo.','Nuevo botón «🎁 Ofrecer crédito»: envía por WhatsApp un mensaje cordial (texto e imagen) a los clientes que finalizaron, están por finalizar o al día, con el valor disponible opcional.','En Reportes: «Estado de clientes» con filtros Al día, Por finalizar, Finalizados y En mora, y recibo por WhatsApp (estado de cuenta o paz y salvo) para enviar cuantas veces quieras.','En el Panel: aviso de clientes por terminar o recién finalizados para ofrecerles un nuevo crédito.','Al crear un préstamo aparece la aprobación con el número de cuotas y todas las fechas de pago, lista para compartir como imagen.','Pago en un toque: la próxima cuota ya aparece lista, solo toca «Pagar».','El recibo de pago ahora es una imagen para compartir, con cuotas pagadas y pendientes.','La app descarga las mejoras cuando hay internet y te avisa para que las aceptes. Tus datos no se tocan.','Cada cuota tiene su botón «Pagar» y se muestra la mora por línea.','Respaldo: exportar e importar (fusionando o reemplazando) y copias internas con restauración.','Huella / Face ID para entrar, con la opción «Mantener la huella siempre activa» y «Reasignar huella».'];
+const NEWS=['Buscador de clientes: al crear o editar un préstamo escribe el nombre, el teléfono o la cédula y el cliente aparece al instante, sin recorrer la lista. Funciona con cientos de clientes.','Editar préstamo: en el detalle de cada préstamo, el botón «✏️ Editar préstamo» permite corregir cliente, monto, interés, cuotas, frecuencia, fecha, mora y mensajes. Los pagos y el código se conservan y las cuotas se recalculan.','Recibos y avisos de WhatsApp solo con información vigente: el estado de sus préstamos muestra únicamente los préstamos activos; los finalizados antes ya no aparecen.','Avisos con Firebase y sonido: elige tu sonido de aviso en Ajustes > «Sonido de aviso» (7 sonidos, volumen o un archivo tuyo). Sigue GUIA-FIREBASE.md para configurarlo.','Nuevo icono en 3D ultra realista: más volumen, borde biselado con luz, brillo de cristal y sombra, para que se vea como un botón de verdad. Si ya tenías la app instalada, desinstálala y vuelve a instalarla para ver el icono nuevo.','Sonido de aviso: en Ajustes > «Sonido de aviso» elige el sonido de identificación (campana, moneda, doble tono, alarma suave o un archivo tuyo) y el volumen; suena cuando llega un aviso con la app abierta. Con la app cerrada suena el sonido del sistema, que se cambia desde los ajustes del celular (mira GUIA-FIREBASE.md, parte 11).','Más volumen 3D: botones, menú y tarjetas del Panel y de Capital con relieve más marcado, borde inferior y campos hundidos, con los mismos colores.','Avisos con Firebase (gratis): en Ajustes > «Avisos con Firebase» recibe los avisos de cobro push aunque la app esté cerrada. Sigue GUIA-FIREBASE.md para configurarlo.','Nuevo icono «Esmeralda neón» en la app, el escritorio, el menú y los recibos.','Avisos gratis en todos tus dispositivos: en Ajustes > «Avisos en todos tus dispositivos» crea tu código privado, instala la app gratuita ntfy y recibe el aviso de cobro aunque la app esté cerrada.','Las tarjetas del Panel tienen ahora el mismo volumen y luminosidad que los botones: relieve 3D, borde con destello de color y brillo suave, con el estilo e intensidad que elijas en Ajustes > Apariencia.','Nuevo icono de la app: completo (sin recortes), en alto relieve dorado sobre cristal negro, con versiones para escritorio, Android (adaptable y monocromo) e iPhone. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Todos los botones de la app tienen relieve y volumen 3D, y se hunden al tocarlos.','Todos los botones tienen ahora relieve y volumen 3D: menú de navegación, chips de préstamos, selector de color, botón de tema, perfil, cerrar y «Otro valor o abono». Se hunden al tocarlos y respetan el estilo e intensidad que elijas en Ajustes > Apariencia.','Botones con más volumen y destello de color sutil en los bordes. En Ajustes > Apariencia puedes elegir entre 8 estilos (Ópalo, Aurora, Oro champán, Zafiro, Cuarzo rosa, Ámbar, Plata y Sin color) y la intensidad (sutil, media o apagada).','Los botones de llamada y de WhatsApp tienen el mismo relieve; el de llamada abre directamente la app de teléfono del dispositivo.','Nuevo icono dorado «Cristal negro» para la app y el programa. Si ya la tenías instalada, desinstálala y vuelve a instalarla para verlo.','Varios préstamos por cliente: cada uno es independiente (cuotas, pagos y saldo propios). El formulario te avisa cuando el cliente ya tiene otros y puedes saltar de uno a otro desde el cliente o desde el préstamo.','El recibo por WhatsApp (imagen y texto) muestra el estado de todos los préstamos del cliente y, cuando termina de pagar uno, avisa que quedó finalizado y cuáles siguen vigentes.','Botón de llamada junto a cada cliente, préstamo y aviso: abre la app de llamadas del dispositivo.','Botones con relieve y destello sutil, con 6 gamas de color para elegir en Ajustes.','Perfil con nombre y foto, con encuadre circular; aparece en el menú y en los recibos.','Nuevo diseño tipo dashboard: menú lateral con iconos en el computador y barra inferior en el celular; tema claro con fondo blanco y tema oscuro casi negro. Tus datos no cambian.','Nuevo botón «Pagar solo intereses»: si el cliente no puede pagar la cuota completa, abona solo el interés; la cuota se aplaza un período, no queda en mora y el capital no cambia. Genera su recibo.','Nuevo botón «🎁 Ofrecer crédito»: envía por WhatsApp un mensaje cordial (texto e imagen) a los clientes que finalizaron, están por finalizar o al día, con el valor disponible opcional.','En Reportes: «Estado de clientes» con filtros Al día, Por finalizar, Finalizados y En mora, y recibo por WhatsApp (estado de cuenta o paz y salvo) para enviar cuantas veces quieras.','En el Panel: aviso de clientes por terminar o recién finalizados para ofrecerles un nuevo crédito.','Al crear un préstamo aparece la aprobación con el número de cuotas y todas las fechas de pago, lista para compartir como imagen.','Pago en un toque: la próxima cuota ya aparece lista, solo toca «Pagar».','El recibo de pago ahora es una imagen para compartir, con cuotas pagadas y pendientes.','La app descarga las mejoras cuando hay internet y te avisa para que las aceptes. Tus datos no se tocan.','Cada cuota tiene su botón «Pagar» y se muestra la mora por línea.','Respaldo: exportar e importar (fusionando o reemplazando) y copias internas con restauración.','Huella / Face ID para entrar, con la opción «Mantener la huella siempre activa» y «Reasignar huella».'];
 function showNews(){const c=S.cfg;if(c.seenV===APPV)return;const first=!c.seenV&&!S.clients.length&&!S.loans.length;c.seenV=APPV;save();if(first)return;
   const r=$('#rc');document.body.classList.remove('rcp');r.onclose=null;r.innerHTML='<h2>✨ Novedades · versión '+APPV+'</h2><ul>'+NEWS.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul><p class="note">Tus clientes, préstamos, pagos y capital siguen intactos.</p><p><button class="btn" id="nx">Entendido</button></p>';if(!r.open)r.showModal();$('#nx').onclick=()=>r.close()}
 /* Actualizaciones: se descargan solas con internet y el cliente las acepta con un toque */
@@ -819,8 +904,8 @@ function receiptPrint(pid){
   const tel=String(c.tel||'').replace(/\D/g,''),saldoP=Math.max(0,s.total-upto),pg=prog(l,upto,cx.nd);
   const wt=(S.biz?S.biz+'\n':'')+'Recibo de pago N.º '+num+(p.tipo==='int'?' · Abono a intereses'+(pg.next?' (cuota aplazada al '+fdate(pg.next.date)+')':''):'')+'\nFecha: '+p.date+'\nCliente: '+(c.nombre||'')+'\nValor recibido: '+fmt(p.amt)+'\nCuotas pagadas: '+pg.pag+' de '+pg.n+'\nCuotas pendientes: '+pg.pen+'\nSaldo pendiente: '+fmt(saldoP)+'\nGracias por su pago.';
   const wa='https://wa.me/'+(tel.length===10?'57'+tel:tel)+'?text='+encodeURIComponent(wt);
-  const llP=loanLines(l.client,l.id,{done:pg.n>0&&pg.pag>=pg.n,saldo:pg.saldo,next:pg.next?pg.next.date:''});
-  r.innerHTML=`<div class="rbox"><img src="${foto()||IC[curMode()==='dark'?'d':'l']}" width="52" height="52" alt="" style="float:right;${foto()?'border-radius:50%;object-fit:cover':''}">${S.biz?`<h2 style="margin:0 0 4px">${esc(S.biz)}</h2>`:''}<h2>Recibo de pago N.º ${num}</h2><table><tr><td>Fecha del pago</td><td><b>${p.date}</b></td></tr><tr><td>Recibido de</td><td><b>${esc(c.nombre)}</b></td></tr><tr><td>Documento</td><td>${esc(c.doc)||'—'}</td></tr><tr><td>Préstamo</td><td>${fmt(l.monto)} al ${l.tasa}% mensual, ${l.n} cuotas ${FP[l.freq]}</td></tr><tr><td>Valor recibido</td><td><b style="font-size:1.3rem">${fmt(p.amt)}</b></td></tr>${p.tipo==='int'?'<tr><td>Concepto</td><td>Abono a intereses · cuota aplazada'+(pg.next?' al '+fdate(pg.next.date):'')+'</td></tr>':''}${llP.length>1?'<tr><td>Préstamos del cliente</td><td>'+llP.map(x=>esc(x.code)+' · '+x.lbl+(x.cur?' (este)':'')).join('<br>')+'</td></tr>':''}<tr><td>Cuotas</td><td>${pg.pag} pagadas · ${pg.pen} pendientes</td></tr><tr><td>Total pagado a la fecha</td><td>${fmt(upto)}</td></tr><tr><td>Saldo pendiente</td><td><b>${fmt(Math.max(0,s.total-upto))}</b></td></tr></table><div class="firma">Firma del prestamista</div></div><p class="noprint"><button class="btn" id="rp">Imprimir</button> <a class="btn ghost" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${wa}">Enviar por WhatsApp</a> <button class="btn ghost" id="rx">Cerrar</button></p>`;
+  const llP=loanLines(l.client,l.id,{done:pg.n>0&&pg.pag>=pg.n,saldo:pg.saldo,next:pg.next?pg.next.date:''}),vgP=vigentes(llP);
+  r.innerHTML=`<div class="rbox"><img src="${foto()||IC[curMode()==='dark'?'d':'l']}" width="52" height="52" alt="" style="float:right;${foto()?'border-radius:50%;object-fit:cover':''}">${S.biz?`<h2 style="margin:0 0 4px">${esc(S.biz)}</h2>`:''}<h2>Recibo de pago N.º ${num}</h2><table><tr><td>Fecha del pago</td><td><b>${p.date}</b></td></tr><tr><td>Recibido de</td><td><b>${esc(c.nombre)}</b></td></tr><tr><td>Documento</td><td>${esc(c.doc)||'—'}</td></tr><tr><td>Préstamo</td><td>${fmt(l.monto)} al ${l.tasa}% mensual, ${l.n} cuotas ${FP[l.freq]}</td></tr><tr><td>Valor recibido</td><td><b style="font-size:1.3rem">${fmt(p.amt)}</b></td></tr>${p.tipo==='int'?'<tr><td>Concepto</td><td>Abono a intereses · cuota aplazada'+(pg.next?' al '+fdate(pg.next.date):'')+'</td></tr>':''}${vgP.length>1||(vgP.length===1&&!vgP[0].cur)?'<tr><td>Préstamos vigentes</td><td>'+vgP.map(x=>esc(x.code)+' · '+x.lbl+(x.cur?' (este)':'')).join('<br>')+'</td></tr>':''}<tr><td>Cuotas</td><td>${pg.pag} pagadas · ${pg.pen} pendientes</td></tr><tr><td>Total pagado a la fecha</td><td>${fmt(upto)}</td></tr><tr><td>Saldo pendiente</td><td><b>${fmt(Math.max(0,s.total-upto))}</b></td></tr></table><div class="firma">Firma del prestamista</div></div><p class="noprint"><button class="btn" id="rp">Imprimir</button> <a class="btn ghost" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="${wa}">Enviar por WhatsApp</a> <button class="btn ghost" id="rx">Cerrar</button></p>`;
   document.body.classList.add('rcp');if(!r.open)r.showModal();
   const end=()=>{document.body.classList.remove('rcp');r.close()};
   $('#rx').onclick=end;r.onclose=()=>document.body.classList.remove('rcp');
