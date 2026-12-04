@@ -1,0 +1,31 @@
+name: Enviar avisos de cobro
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'   # cada 15 minutos. Si el repositorio es PRIVADO usa: '0,30 * * * *'
+  workflow_dispatch:          # botón «Run workflow» para probar a mano
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar firebase-admin
+        run: npm install --no-save firebase-admin@12
+
+      - name: Enviar avisos
+        run: node enviar-avisos.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

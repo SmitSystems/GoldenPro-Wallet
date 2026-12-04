@@ -55,6 +55,7 @@ firebase-config.js      Claves públicas de Firebase (se llenan una vez)
 enviar-avisos.mjs       Script que envía los avisos (lo ejecuta GitHub Actions)
 .github/workflows/avisos.yml  Reloj gratis cada 15 minutos (carpeta oculta)
 firestore.rules         Reglas de Firestore (se pegan en la consola)
+avisos.yml.txt          Copia en texto del reloj, para pegarla en .github/workflows/avisos.yml
 GUIA-FIREBASE.md        Guía paso a paso
 ```
 
@@ -103,6 +104,8 @@ GUIA-FIREBASE.md        Guía paso a paso
 - 3.27: sonido de identificación para los avisos de Firebase: tarjeta Ajustes > «Sonido de aviso» (`sndCard()`, `sndBind()`, `sndPlay()`), con 4 sonidos generados (campana, moneda, doble tono, alarma suave), volumen, archivo propio (máx. 400 KB) o «solo el del sistema»; se guarda por dispositivo en `localStorage` (`cartera_snd`, `cartera_snd_custom`), no en el respaldo. `sw.js` envía el mensaje `SONAR` a la app abierta cuando llega un push, añade vibración y `renotify`, y pasa a `cartera-v32`. Con la app cerrada el sonido lo decide el sistema (GUIA-FIREBASE.md, parte 11). No cambia el esquema de datos (`VER` 4).
 
 - 3.28: icono «Esmeralda 3D» con más volumen: borde biselado con luz arriba-izquierda, brillo de cristal en la parte superior, relieve extra en la tarjeta, flecha y barras, y sombra de botón; se regeneran todos los `icon-*.png` (32 a 2048 px), maskable 192/512, monocromo 512, `apple-touch-icon.png`, `favicon.ico` y la constante `IC`. Se sube `?v=16` y `sw.js` pasa a `cartera-v33`. No cambia el esquema de datos (`VER` 4).
+
+- 3.29: tres sonidos más en «Sonido de aviso» (timbre de puerta, burbuja, fanfarria; ahora 7 más archivo propio), se incluye `.github/workflows/avisos.yml` (copia `avisos.yml.txt`, con `firebase-admin@12`) y `GUIA-FIREBASE.md` rehecha con lista de control y partes 10–12 (sonido). `sw.js` pasa a `cartera-v34`. No cambia el esquema de datos (`VER` 4).
 
 ## Interruptor remoto (estado.json)
 
