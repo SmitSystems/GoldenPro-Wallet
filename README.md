@@ -132,3 +132,5 @@ La instalación solo funciona abriendo la dirección https publicada en GitHub P
 - Si ya la tenías instalada con otro icono, desinstálala y vuelve a instalarla.
 
 Icono maestro: `icon-2048.png` (PNG transparente). Para cambiar el logo, reemplaza los `icon-*.png`, el icono incrustado en `index.html` (constante `IC`) y sube el número `v` (ahora `?v=16`) en `manifest.webmanifest` e `index.html`, y el valor de `V` en `sw.js`.
+
+- 3.38: corrige el conteo de «Clientes en mora» (y saldo, intereses, vencido y finalizados). Los préstamos pueden traer `ov` (valor real de una cuota, p. ej. `{"2":770000}`): la app ahora lo aplica en `calc()` repartiendo capital e interés en proporción, igual que la app anterior. Sin esto, cuotas pagadas completas por un valor acordado distinto (o por unos pesos de redondeo) quedaban como vencidas. Si se edita monto, interés, tipo, cuotas o frecuencia de un préstamo, sus `ov` se descartan. No cambia el esquema de datos (`VER` 4); no se modifican los datos guardados.
